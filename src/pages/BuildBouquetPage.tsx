@@ -154,7 +154,7 @@ export function BuildBouquetPage() {
 
   const directInquiryUrl = buildWhatsAppUrl(
     [
-      isAr ? '🌸 *طلب باقة مخصصة - استوديو ونزة*' : '🌸 *CUSTOM BOUQUET DESIGN - WANZAH*',
+      isAr ? '🌸 *طلب باقة مخصصة - استوديو ونكة*' : '🌸 *CUSTOM BOUQUET DESIGN - WANKAH*',
       `${isAr ? 'الزهور' : 'Flowers'}: ${selectedFlowers.map((f) => `${f.flower} × ${f.stems}`).join(', ')}`,
       `${isAr ? 'الألوان' : 'Palette'}: ${palette}`,
       `${isAr ? 'التنسيق' : 'Style'}: ${arrangementStyle}`,

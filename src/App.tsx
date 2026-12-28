@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { lazy, Suspense, useEffect } from 'react';
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { CartDrawer } from './components/CartDrawer';
 import { FloatingWhatsApp } from './components/FloatingWhatsApp';
@@ -7,19 +7,33 @@ import { Header } from './components/Header';
 import { QuickViewModal } from './components/QuickViewModal';
 import { SearchModal } from './components/SearchModal';
 import { WishlistDrawer } from './components/WishlistDrawer';
-import { AboutPage } from './pages/AboutPage';
-import { BuildBouquetPage } from './pages/BuildBouquetPage';
-import { CareGuidePage } from './pages/CareGuidePage';
-import { CartPage } from './pages/CartPage';
-import { CheckoutPage } from './pages/CheckoutPage';
-import { ContactPage } from './pages/ContactPage';
-import { EventsPage } from './pages/EventsPage';
 import { HomePage } from './pages/HomePage';
-import { NotFoundPage } from './pages/NotFoundPage';
-import { PoliciesPage } from './pages/PoliciesPage';
-import { ProductDetailPage } from './pages/ProductDetailPage';
-import { ShopPage } from './pages/ShopPage';
 import { useWanzahStore } from './store/useStore';
+
+const AboutPage = lazy(() => import('./pages/AboutPage').then((m) => ({ default: m.AboutPage })));
+const BrandAssetsPage = lazy(() => import('./pages/BrandAssetsPage').then((m) => ({ default: m.BrandAssetsPage })));
+const BuildBouquetPage = lazy(() => import('./pages/BuildBouquetPage').then((m) => ({ default: m.BuildBouquetPage })));
+const CareGuidePage = lazy(() => import('./pages/CareGuidePage').then((m) => ({ default: m.CareGuidePage })));
+const CartPage = lazy(() => import('./pages/CartPage').then((m) => ({ default: m.CartPage })));
+const CheckoutPage = lazy(() => import('./pages/CheckoutPage').then((m) => ({ default: m.CheckoutPage })));
+const ContactPage = lazy(() => import('./pages/ContactPage').then((m) => ({ default: m.ContactPage })));
+const EventsPage = lazy(() => import('./pages/EventsPage').then((m) => ({ default: m.EventsPage })));
+const NotFoundPage = lazy(() => import('./pages/NotFoundPage').then((m) => ({ default: m.NotFoundPage })));
+const PoliciesPage = lazy(() => import('./pages/PoliciesPage').then((m) => ({ default: m.PoliciesPage })));
+const ProductDetailPage = lazy(() => import('./pages/ProductDetailPage').then((m) => ({ default: m.ProductDetailPage })));
+const ShopPage = lazy(() => import('./pages/ShopPage').then((m) => ({ default: m.ShopPage })));
+
+function RouteFallback() {
+  return (
+    <div
+      className="min-h-[55svh] flex items-center justify-center px-6 py-16"
+      role="status"
+      aria-live="polite"
+    >
+      <div className="w-7 h-7 border-2 border-[#263D32]/20 border-t-[#263D32] rounded-full animate-spin" />
+    </div>
+  );
+}
 
 function ScrollToTop() {
   const { pathname, search } = useLocation();
@@ -43,20 +57,23 @@ function AppShell() {
       <Header />
 
       <main className="flex-1">
-        <Routes>
-          <Route path="/" element={<HomePage />} />
-          <Route path="/shop" element={<ShopPage />} />
-          <Route path="/product/:id" element={<ProductDetailPage />} />
-          <Route path="/build-bouquet" element={<BuildBouquetPage />} />
-          <Route path="/events" element={<EventsPage />} />
-          <Route path="/cart" element={<CartPage />} />
-          <Route path="/checkout" element={<CheckoutPage />} />
-          <Route path="/about" element={<AboutPage />} />
-          <Route path="/contact" element={<ContactPage />} />
-          <Route path="/care-guide" element={<CareGuidePage />} />
-          <Route path="/policies" element={<PoliciesPage />} />
-          <Route path="*" element={<NotFoundPage />} />
-        </Routes>
+        <Suspense fallback={<RouteFallback />}>
+          <Routes>
+            <Route path="/" element={<HomePage />} />
+            <Route path="/shop" element={<ShopPage />} />
+            <Route path="/product/:id" element={<ProductDetailPage />} />
+            <Route path="/build-bouquet" element={<BuildBouquetPage />} />
+            <Route path="/events" element={<EventsPage />} />
+            <Route path="/cart" element={<CartPage />} />
+            <Route path="/checkout" element={<CheckoutPage />} />
+            <Route path="/about" element={<AboutPage />} />
+            <Route path="/contact" element={<ContactPage />} />
+            <Route path="/care-guide" element={<CareGuidePage />} />
+            <Route path="/policies" element={<PoliciesPage />} />
+            <Route path="/brand-assets" element={<BrandAssetsPage />} />
+            <Route path="*" element={<NotFoundPage />} />
+          </Routes>
+        </Suspense>
       </main>
 
       <Footer />

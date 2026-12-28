@@ -54,20 +54,20 @@ export function Header() {
 
   const conciergeUrl = buildWhatsAppUrl(
     isAr
-      ? 'مرحباً فريق ونزة، أود الاستفسار عن تنسيقات الزهور.'
-      : 'Hello Wanzah Atelier, I would like to inquire about a floral arrangement.',
+      ? 'مرحباً فريق ونكة، أود الاستفسار عن تنسيقات الزهور.'
+      : 'Hello Wankah Atelier, I would like to inquire about a floral arrangement.',
   );
 
   return (
     <>
       <header
-        className="sticky top-0 z-40 bg-[#FAF7F2]/95 backdrop-blur-md border-b border-[#263D32]/12"
+        className="sticky top-0 z-40 bg-[#FAF7F2]/98 md:bg-[#FAF7F2]/95 md:backdrop-blur-md border-b border-[#263D32]/12"
         onMouseLeave={() => setMegaMenuOpen(null)}
       >
         {/* Slim dismissible promo bar (<= 34px) */}
         {BUSINESS_CONFIG.promotionalBanner.enabled && !promoBannerDismissed && (
-          <div className="bg-[#263D32] text-[#FAF7F2] text-xs px-4 py-1.5 flex items-center justify-between gap-4">
-            <span className="w-5 hidden sm:block" aria-hidden="true" />
+          <div className="bg-[#263D32] text-[#FAF7F2] text-[11px] sm:text-xs px-3 sm:px-4 py-1 flex items-center justify-between gap-2 sm:gap-4 min-h-[32px]">
+            <span className="w-7 hidden sm:block" aria-hidden="true" />
             <p className="truncate text-center font-normal tracking-wide">
               {isAr
                 ? BUSINESS_CONFIG.promotionalBanner.textAr
@@ -77,7 +77,7 @@ export function Header() {
               type="button"
               onClick={dismissPromoBanner}
               aria-label={isAr ? 'إغلاق الإعلان' : 'Dismiss banner'}
-              className="text-[#FAF7F2]/80 hover:text-[#FAF7F2] p-0.5 shrink-0"
+              className="text-[#FAF7F2]/80 hover:text-[#FAF7F2] w-7 h-7 flex items-center justify-center shrink-0 cursor-pointer"
             >
               <X className="w-3.5 h-3.5" />
             </button>
@@ -85,14 +85,14 @@ export function Header() {
         )}
 
         {/* Primary Header Row */}
-        <div className="max-w-[1440px] mx-auto px-4 lg:px-6 h-16 flex items-center justify-between gap-4">
+        <div className="max-w-[1440px] mx-auto px-3 sm:px-4 lg:px-6 h-14 sm:h-16 flex items-center justify-between gap-2 sm:gap-4">
           {/* Brand Logo */}
-          <div className="flex items-center gap-3 shrink-0">
+          <div className="flex items-center gap-1.5 sm:gap-3 shrink-0">
             <button
               type="button"
               onClick={() => setMobileMenuOpen(true)}
               aria-label={isAr ? 'فتح القائمة' : 'Open navigation menu'}
-              className="lg:hidden p-2 -ms-2 text-[#252525] hover:text-[#263D32]"
+              className="lg:hidden w-10 h-10 -ms-1.5 flex items-center justify-center text-[#252525] hover:text-[#263D32] cursor-pointer"
             >
               <Menu className="w-5 h-5" />
             </button>
@@ -208,7 +208,7 @@ export function Header() {
           </nav>
 
           {/* Utility & Action Cluster */}
-          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+          <div className="flex items-center gap-1 sm:gap-2.5 shrink-0">
             {/* Delivery Location Selector */}
             <div className="relative hidden md:block">
               <button
@@ -259,7 +259,7 @@ export function Header() {
               type="button"
               onClick={() => setSearchModalOpen(true)}
               aria-label={copy.nav.search}
-              className="p-2 text-[#252525] hover:text-[#263D32] transition-colors cursor-pointer"
+              className="w-9 h-9 flex items-center justify-center text-[#252525] hover:text-[#263D32] transition-colors cursor-pointer"
             >
               <Search className="w-4 h-4 stroke-[1.75]" />
             </button>
@@ -269,7 +269,7 @@ export function Header() {
               type="button"
               onClick={() => setLanguage(isAr ? 'en' : 'ar')}
               aria-label={isAr ? 'Switch to English' : 'التبديل إلى العربية'}
-              className="inline-flex items-center gap-1 px-2 py-1.5 text-xs font-medium text-[#252525] border border-[#263D32]/15 hover:border-[#263D32] transition-colors whitespace-nowrap cursor-pointer"
+              className="inline-flex items-center justify-center gap-1 min-h-[36px] px-2 text-xs font-medium text-[#252525] border border-[#263D32]/15 hover:border-[#263D32] transition-colors whitespace-nowrap cursor-pointer"
             >
               <Globe className="w-3.5 h-3.5 text-[#263D32]" />
               <span>{isAr ? 'EN' : 'AR'}</span>
@@ -280,7 +280,7 @@ export function Header() {
               type="button"
               onClick={() => setWishlistDrawerOpen(true)}
               aria-label={`${copy.nav.wishlist} (${wishlist.length})`}
-              className="relative p-2 text-[#252525] hover:text-[#263D32] transition-colors cursor-pointer"
+              className="relative w-9 h-9 hidden sm:flex items-center justify-center text-[#252525] hover:text-[#263D32] transition-colors cursor-pointer"
             >
               <Heart className="w-4 h-4 stroke-[1.75]" />
               {wishlist.length > 0 && (
@@ -295,7 +295,7 @@ export function Header() {
               type="button"
               onClick={() => setCartDrawerOpen(true)}
               aria-label={`${copy.nav.bag} (${totalBagCount})`}
-              className="relative inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-[#252525] hover:text-[#263D32] border border-[#263D32]/15 cursor-pointer"
+              className="relative inline-flex items-center justify-center gap-1.5 min-h-[36px] px-2.5 text-xs font-medium text-[#252525] hover:text-[#263D32] border border-[#263D32]/15 cursor-pointer"
             >
               <ShoppingBag className="w-4 h-4 stroke-[1.75]" />
               <span className="tabular-nums font-semibold">{totalBagCount}</span>
@@ -439,7 +439,7 @@ export function Header() {
             className="fixed inset-0 bg-black/45"
             onClick={() => setMobileMenuOpen(false)}
           />
-          <aside className="relative w-80 max-w-[85vw] bg-[#FAF7F2] h-full overflow-y-auto p-6 flex flex-col justify-between z-10">
+          <aside className="relative w-80 max-w-[85vw] bg-[#FAF7F2] h-full overflow-y-auto p-6 safe-bottom-nav flex flex-col justify-between z-10">
             <div>
               <div className="flex items-center justify-between pb-4 border-b border-[#263D32]/12">
                 <img
@@ -451,7 +451,7 @@ export function Header() {
                   type="button"
                   onClick={() => setMobileMenuOpen(false)}
                   aria-label={isAr ? 'إغلاق القائمة' : 'Close menu'}
-                  className="p-1.5 text-[#252525]"
+                  className="w-10 h-10 -me-2 flex items-center justify-center text-[#252525] cursor-pointer"
                 >
                   <X className="w-5 h-5" />
                 </button>
@@ -515,52 +515,68 @@ export function Header() {
         </div>
       )}
 
-      {/* Mobile Bottom Navigation Bar (height ~54px, <= 15% cap with top bar) */}
+      {/* Mobile Bottom Navigation Bar with safe-area support & active state */}
       <nav
         aria-label={isAr ? 'شريط التنقل السفلي' : 'Mobile quick navigation'}
-        className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-[#FAF7F2]/95 backdrop-blur-md border-t border-[#263D32]/15 h-14 px-2 grid grid-cols-5 items-center text-[10px] font-medium text-[#5C5954]"
+        className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-[#FAF7F2]/98 border-t border-[#263D32]/15 safe-bottom-nav px-1 grid grid-cols-5 items-stretch text-[10px] font-medium text-[#5C5954]"
       >
         <Link
           to="/"
-          className="flex flex-col items-center justify-center gap-0.5 py-1 hover:text-[#263D32]"
+          className={`flex flex-col items-center justify-center gap-0.5 min-h-[56px] px-1 transition-colors ${
+            location.pathname === '/' ? 'text-[#263D32] font-semibold' : 'hover:text-[#263D32]'
+          }`}
         >
-          <Home className="w-4 h-4" />
-          <span>{copy.nav.home}</span>
+          <Home className="w-[18px] h-[18px]" />
+          <span className="truncate">{copy.nav.home}</span>
         </Link>
         <Link
           to="/shop"
-          className="flex flex-col items-center justify-center gap-0.5 py-1 hover:text-[#263D32]"
+          className={`flex flex-col items-center justify-center gap-0.5 min-h-[56px] px-1 transition-colors ${
+            location.pathname.startsWith('/shop') ? 'text-[#263D32] font-semibold' : 'hover:text-[#263D32]'
+          }`}
         >
-          <LayoutGrid className="w-4 h-4" />
-          <span>{isAr ? 'الأقسام' : 'Categories'}</span>
+          <LayoutGrid className="w-[18px] h-[18px]" />
+          <span className="truncate">{isAr ? 'المتجر' : 'Shop'}</span>
         </Link>
         <button
           type="button"
           onClick={() => setSearchModalOpen(true)}
-          className="flex flex-col items-center justify-center gap-0.5 py-1 hover:text-[#263D32]"
+          className="flex flex-col items-center justify-center gap-0.5 min-h-[56px] px-1 hover:text-[#263D32] cursor-pointer"
         >
-          <Search className="w-4 h-4" />
-          <span>{copy.nav.search}</span>
+          <Search className="w-[18px] h-[18px]" />
+          <span className="truncate">{copy.nav.search}</span>
         </button>
         <button
           type="button"
           onClick={() => setWishlistDrawerOpen(true)}
-          className="flex flex-col items-center justify-center gap-0.5 py-1 hover:text-[#263D32]"
+          aria-label={`${copy.nav.wishlist} (${wishlist.length})`}
+          className="relative flex flex-col items-center justify-center gap-0.5 min-h-[56px] px-1 hover:text-[#263D32] cursor-pointer"
         >
-          <Heart className="w-4 h-4" />
-          <span>
-            {copy.nav.wishlist} ({wishlist.length})
+          <span className="relative">
+            <Heart className="w-[18px] h-[18px]" />
+            {wishlist.length > 0 && (
+              <span className="absolute -top-1.5 -end-2.5 min-w-[15px] h-[15px] px-0.5 rounded-full bg-[#B79A68] text-[#FAF7F2] text-[9px] font-semibold flex items-center justify-center tabular-nums">
+                {wishlist.length}
+              </span>
+            )}
           </span>
+          <span className="truncate">{isAr ? 'المفضلة' : 'Saved'}</span>
         </button>
         <button
           type="button"
           onClick={() => setCartDrawerOpen(true)}
-          className="flex flex-col items-center justify-center gap-0.5 py-1 text-[#263D32] font-semibold"
+          aria-label={`${copy.nav.bag} (${totalBagCount})`}
+          className="relative flex flex-col items-center justify-center gap-0.5 min-h-[56px] px-1 text-[#263D32] font-semibold cursor-pointer"
         >
-          <ShoppingBag className="w-4 h-4" />
-          <span>
-            {copy.nav.bag} ({totalBagCount})
+          <span className="relative">
+            <ShoppingBag className="w-[18px] h-[18px]" />
+            {totalBagCount > 0 && (
+              <span className="absolute -top-1.5 -end-2.5 min-w-[15px] h-[15px] px-0.5 rounded-full bg-[#263D32] text-[#FAF7F2] text-[9px] font-semibold flex items-center justify-center tabular-nums">
+                {totalBagCount}
+              </span>
+            )}
           </span>
+          <span className="truncate">{copy.nav.bag}</span>
         </button>
       </nav>
     </>

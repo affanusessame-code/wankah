@@ -13,6 +13,13 @@ import {
   buildWhatsAppUrl,
   isDateTodayOrFuture,
 } from './whatsapp';
+import {
+  buildPaymentReceiptWhatsAppMessage,
+  calculateInstallmentPlan,
+  getPaymentMethodEligibility,
+  getTapSourceId,
+  recalculateAuthoritativeOrder,
+} from './payment';
 
 test('catalog contains at least 30 clearly marked demo products', () => {
   assert.ok(CATALOG_PRODUCTS.length >= 30);
@@ -162,11 +169,11 @@ test('WhatsApp order message and URL preserve Arabic and English customization d
     items: [sampleItem],
     checkout,
     language: 'en',
-    originUrl: 'https://wanzah.sa',
+    originUrl: 'https://wankah.sa',
   });
   assert.match(msgEn, /FL-10293/);
   assert.match(msgEn, /FLR-002/);
-  assert.match(msgEn, /https:\/\/wanzah\.sa\/product\/flr-002/);
+  assert.match(msgEn, /https:\/\/wankah\.sa\/product\/flr-002/);
   assert.match(msgEn, /ألف مبروك التخرج/);
 
   const url = buildWhatsAppUrl(msgEn);
@@ -177,7 +184,7 @@ test('WhatsApp order message and URL preserve Arabic and English customization d
     items: [sampleItem],
     checkout,
     language: 'ar',
-    originUrl: 'https://wanzah.sa',
+    originUrl: 'https://wankah.sa',
   });
   assert.match(msgAr, /طلب زهور جديد/);
   assert.match(msgAr, /باقة البيوني الوردي وجولييت/);
@@ -189,3 +196,280 @@ test('date validation rejects past dates and accepts today or future dates', () 
   assert.equal(isDateTodayOrFuture('2026-12-09', ref), true);
   assert.equal(isDateTodayOrFuture('2027-01-01', ref), true);
 });
+
+test('installment calculator distributes SAR amounts accurately without losing halalas', () => {
+  const tamara = calculateInstallmentPlan(100, 3);
+  assert.equal(tamara.parts, 3);
+  const sum3 = Math.round(tamara.schedule.reduce((s, i) => s + i.amountSar, 0) * 100);
+  assert.equal(sum3, 10000);
+  assert.equal(tamara.schedule[0].amountSar, 33.33);
+  assert.equal(tamara.schedule[2].amountSar, 33.34);
+
+  const tabby = calculateInstallmentPlan(380, 4);
+  assert.equal(tabby.parts, 4);
+  assert.equal(tabby.perInstallmentSar, 95);
+  const sum4 = Math.round(tabby.schedule.reduce((s, i) => s + i.amountSar, 0) * 100);
+  assert.equal(sum4, 38000);
+});
+
+test('payment gateway eligibility blocks custom quotes and out-of-range BNPL amounts', () => {
+  assert.equal(getPaymentMethodEligibility('tabby', 40, false).eligible, false);
+  assert.equal(getPaymentMethodEligibility('tamara', 12000, false).eligible, false);
+  assert.equal(getPaymentMethodEligibility('apple-pay', 380, true).eligible, false);
+  assert.equal(getPaymentMethodEligibility('apple-pay', 380, false).eligible, true);
+  assert.equal(getPaymentMethodEligibility('whatsapp-concierge', 0, true).eligible, true);
+});
+
+test('server-authoritative pricing rejects tampered prices and recomputes catalog price', () => {
+  const realProduct = CATALOG_PRODUCTS[0];
+  const tamperedResult = recalculateAuthoritativeOrder({
+    rawItems: [
+      {
+        cartItemId: 'tamper-test',
+        kind: 'catalog',
+        productId: realProduct.id,
+        basePriceSar: 1, // Attempted client price tamper
+        quantity: 1,
+        customization: {
+          sizeId: realProduct.availableSizes[0],
+          stemCount: realProduct.availableStemCounts[0],
+          color: realProduct.colors[0],
+          wrappingId: realProduct.availableWrappings[0],
+          ribbonId: realProduct.availableRibbons[0],
+          presentationId: realProduct.compatiblePresentations[0],
+        },
+        addons: [],
+        personalMessage: {
+          recipientName: '',
+          message: '',
+          senderName: '',
+          anonymous: false,
+          cardLanguage: 'en',
+          specialInstructions: '',
+        },
+      },
+    ],
+    deliveryMethod: 'store-pickup',
+    areaId: 'al-mahalah',
+  });
+
+  assert.equal(tamperedResult.valid, true);
+  assert.equal(tamperedResult.normalizedItems[0].basePriceSar, realProduct.basePriceSar);
+  assert.ok(tamperedResult.summary.estimatedTotalSar >= realProduct.basePriceSar);
+
+  const invalidProduct = recalculateAuthoritativeOrder({
+    rawItems: [{ kind: 'catalog', productId: 'non-existent', quantity: 1, customization: {} }],
+    deliveryMethod: 'home-delivery',
+    areaId: 'al-mahalah',
+  });
+  assert.equal(invalidProduct.valid, false);
+});
+
+test('paid receipt WhatsApp message includes transaction reference and installment summary', () => {
+  const realProduct = CATALOG_PRODUCTS[0];
+  const msg = buildPaymentReceiptWhatsAppMessage({
+    receipt: {
+      sessionId: 'sess-1',
+      sessionToken: 'tok-1',
+      orderRef: 'FL-99102',
+      transactionId: 'SBX-TAP-A1B2C3',
+      paymentMethod: 'tabby',
+      provider: 'tap',
+      mode: 'sandbox',
+      status: 'paid_sandbox',
+      amountSar: 400,
+      currency: 'SAR',
+      paidAtIso: '2026-12-13T10:00:00.000Z',
+      installments: calculateInstallmentPlan(400, 4),
+    },
+    items: [
+      {
+        cartItemId: 'c1',
+        kind: 'catalog',
+        productId: realProduct.id,
+        sku: realProduct.sku,
+        nameEn: realProduct.nameEn,
+        nameAr: realProduct.nameAr,
+        image: realProduct.images[0],
+        productUrlPath: `/product/${realProduct.id}`,
+        basePriceSar: realProduct.basePriceSar,
+        quantity: 1,
+        customization: {
+          sizeId: realProduct.availableSizes[0],
+          stemCount: realProduct.availableStemCounts[0],
+          color: realProduct.colors[0],
+          wrappingId: realProduct.availableWrappings[0],
+          ribbonId: realProduct.availableRibbons[0],
+          presentationId: realProduct.compatiblePresentations[0],
+        },
+        addons: [],
+        personalMessage: {
+          recipientName: '',
+          message: 'Happy Eid',
+          senderName: '',
+          anonymous: false,
+          cardLanguage: 'en',
+          specialInstructions: '',
+        },
+      },
+    ],
+    checkout: {
+      customerName: 'Noura',
+      customerPhone: '0551112233',
+      recipientName: 'Maha',
+      recipientPhone: '0554445566',
+      anonymousGifting: false,
+      deliveryMethod: 'home-delivery',
+      areaId: 'al-mahalah',
+      city: 'Abha',
+      district: 'Al Mahalah',
+      streetAddress: 'King Khalid St',
+      buildingNumber: '',
+      googleMapsLink: '',
+      deliveryDate: '2027-01-10',
+      deliveryTimeSlot: '4:00 PM – 7:00 PM',
+      deliveryInstructions: '',
+      discountCode: '',
+    },
+    language: 'en',
+    originUrl: 'https://wankah.sa',
+  });
+
+  assert.match(msg, /FL-99102/);
+  assert.match(msg, /SBX-TAP-A1B2C3/);
+  assert.match(msg, /4 payments/);
+});
+
+test('Tap Payments maps all Saudi payment methods to expected Tap source IDs', () => {
+  assert.equal(getTapSourceId('tap-all'), 'src_all');
+  assert.equal(getTapSourceId('apple-pay'), 'src_apple_pay');
+  assert.equal(getTapSourceId('mada'), 'src_sa.mada');
+  assert.equal(getTapSourceId('card'), 'src_card');
+  assert.equal(getTapSourceId('tabby'), 'src_tabby.installement');
+  assert.equal(getTapSourceId('tamara'), 'src_tamara');
+  assert.equal(getTapSourceId('stc-pay'), 'src_sa.stcpay');
+});
+
+test('direct payment methods validate Cash on Delivery zones and always allow concierge or transfers', async () => {
+  const {
+    getPaymentMethodDisplayName,
+    isDirectPaymentMethod,
+    isSafePaymentLinkUrl,
+  } = await import('./payment');
+
+  assert.equal(isDirectPaymentMethod('bank-transfer'), true);
+  assert.equal(isDirectPaymentMethod('stc-pay-direct'), true);
+  assert.equal(isDirectPaymentMethod('pay-on-pickup'), true);
+  assert.equal(isDirectPaymentMethod('cash-on-delivery'), true);
+  assert.equal(isDirectPaymentMethod('payment-link'), true);
+  assert.equal(isDirectPaymentMethod('whatsapp-concierge'), true);
+  assert.equal(isDirectPaymentMethod('apple-pay'), false);
+
+  assert.equal(getPaymentMethodEligibility('bank-transfer', 150, true).eligible, true);
+  assert.equal(getPaymentMethodEligibility('payment-link', 150, true).eligible, true);
+  assert.equal(
+    getPaymentMethodEligibility('cash-on-delivery', 250, false, {
+      deliveryMethod: 'home-delivery',
+      areaId: 'al-mahalah',
+    }).eligible,
+    true,
+  );
+  assert.equal(
+    getPaymentMethodEligibility('cash-on-delivery', 250, false, {
+      deliveryMethod: 'home-delivery',
+      areaId: 'al-soudah',
+    }).eligible,
+    false,
+  );
+  assert.equal(
+    getPaymentMethodEligibility('cash-on-delivery', 250, false, {
+      deliveryMethod: 'store-pickup',
+      areaId: 'al-mahalah',
+    }).eligible,
+    false,
+  );
+
+  assert.equal(getPaymentMethodDisplayName('bank-transfer', 'en'), 'Bank Transfer (IBAN)');
+  assert.equal(getPaymentMethodDisplayName('payment-link', 'ar'), 'رابط دفع إلكتروني (فاتورة)');
+  assert.equal(isSafePaymentLinkUrl('https://pay.example.com/invoice/123'), true);
+  assert.equal(isSafePaymentLinkUrl('http://insecure.example.com/pay'), false);
+  assert.equal(isSafePaymentLinkUrl('javascript:alert(1)'), false);
+});
+
+test('WhatsApp order message includes selected direct payment method, transfer reference, and payment link request', () => {
+  const realProduct = CATALOG_PRODUCTS[0];
+  const item: CartItem = {
+    cartItemId: 'direct-item-1',
+    kind: 'catalog',
+    productId: realProduct.id,
+    sku: realProduct.sku,
+    nameEn: realProduct.nameEn,
+    nameAr: realProduct.nameAr,
+    image: realProduct.images[0],
+    productUrlPath: `/product/${realProduct.id}`,
+    basePriceSar: realProduct.basePriceSar,
+    quantity: 1,
+    customization: {
+      sizeId: realProduct.availableSizes[0],
+      stemCount: realProduct.availableStemCounts[0],
+      color: realProduct.colors[0],
+      wrappingId: realProduct.availableWrappings[0],
+      ribbonId: realProduct.availableRibbons[0],
+      presentationId: realProduct.compatiblePresentations[0],
+    },
+    addons: [],
+    personalMessage: {
+      recipientName: '',
+      message: '',
+      senderName: '',
+      anonymous: false,
+      cardLanguage: 'en',
+      specialInstructions: '',
+    },
+  };
+
+  const checkout: CheckoutFormState = {
+    customerName: 'Fahad',
+    customerPhone: '0551112233',
+    recipientName: 'Reem',
+    recipientPhone: '0559998877',
+    anonymousGifting: false,
+    deliveryMethod: 'home-delivery',
+    areaId: 'al-mahalah',
+    city: 'Abha',
+    district: 'Al Mahalah',
+    streetAddress: 'King Khalid Rd',
+    buildingNumber: '',
+    googleMapsLink: '',
+    deliveryDate: '2027-01-15',
+    deliveryTimeSlot: '4:00 PM – 7:00 PM',
+    deliveryInstructions: '',
+    discountCode: '',
+    paymentReference: 'REF-8841',
+  };
+
+  const bankMsg = buildWhatsAppOrderMessage({
+    orderRef: 'FL-20400',
+    items: [item],
+    checkout,
+    language: 'en',
+    originUrl: 'https://wankah.sa',
+    paymentMethod: 'bank-transfer',
+  });
+  assert.match(bankMsg, /Bank Transfer \(IBAN\)/);
+  assert.match(bankMsg, /REF-8841/);
+  assert.match(bankMsg, /IBAN/);
+
+  const linkMsg = buildWhatsAppOrderMessage({
+    orderRef: 'FL-20401',
+    items: [item],
+    checkout,
+    language: 'ar',
+    originUrl: 'https://wankah.sa',
+    paymentMethod: 'payment-link',
+  });
+  assert.match(linkMsg, /رابط دفع إلكتروني/);
+  assert.match(linkMsg, /رابط دفع \/ فاتورة/);
+  assert.doesNotMatch(linkMsg, /REF-8841/);
+});
+

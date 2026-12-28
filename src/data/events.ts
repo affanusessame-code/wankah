@@ -28,7 +28,7 @@ export const EVENT_SERVICES: EventService[] = [
     titleAr: 'تنسيق زهور حفلات الزفاف',
     descEn: 'Full ceremonial and reception botanical architecture tailored to your venue palette.',
     descAr: 'تصميم متكامل لزهور قاعات الزفاف والمداخل ومنصات الكوشة وفق ذوقكم.',
-    image: IMAGES.celebrationArch,
+    image: IMAGES.wWhitePeacockWrap,
   },
   {
     id: 'engagement-decor',
@@ -36,7 +36,7 @@ export const EVENT_SERVICES: EventService[] = [
     titleAr: 'تنسيق حفلات الخطوبة والملكة',
     descEn: 'Romantic floral backdrops, ring-exchange plinths, and candlelit guest tables.',
     descAr: 'خلفيات زهور رومانسية ومنصات استقبال وأناقة طاولات الضيوف بالشموع.',
-    image: IMAGES.detailHydrangea,
+    image: IMAGES.wWeddingCandleBowl,
   },
   {
     id: 'birthday-setups',
@@ -44,7 +44,7 @@ export const EVENT_SERVICES: EventService[] = [
     titleAr: 'تجهيز حفلات أعياد الميلاد',
     descEn: 'Editorial floral pillars, organic balloon garlands, and custom cake tables.',
     descAr: 'أعمدة زهور فاخرة وبالونات متناسقة وتنسيق طاولة الكيك والضيافة.',
-    image: IMAGES.blushPeony,
+    image: IMAGES.wCakeAcrylicRibbon,
   },
   {
     id: 'baby-showers',
@@ -52,7 +52,7 @@ export const EVENT_SERVICES: EventService[] = [
     titleAr: 'حفلات استقبال الأم والمولود',
     descEn: 'Soft pastel botanical styling with linen signage and welcoming floral favors.',
     descAr: 'تصاميم باستيل ناعمة مع لوحات ترحيبية وتوزيعات زهور أنيقة.',
-    image: IMAGES.detailJulietRoses,
+    image: IMAGES.wWhiteBlossomPedestal,
   },
   {
     id: 'newborn-celebrations',
@@ -60,7 +60,7 @@ export const EVENT_SERVICES: EventService[] = [
     titleAr: 'تجهيز غرف واستقبال المواليد',
     descEn: 'Hospital suite and home nursery floral welcomes with delicate hypoallergenic blooms.',
     descAr: 'تنسيق غرف المستشفى والمنازل لاستقبال المواليد بأزهار ناعمة وآمنة.',
-    image: IMAGES.detailRanunculus,
+    image: IMAGES.wBlushLilyWrap,
   },
   {
     id: 'graduation-celebrations',
@@ -68,7 +68,7 @@ export const EVENT_SERVICES: EventService[] = [
     titleAr: 'تنسيق حفلات التخرج',
     descEn: 'Statement congratulatory arches, photo-frame installations, and bespoke honor bouquets.',
     descAr: 'أقواس تهنئة فاخرة وزوايا تصوير مخصصة وباقات تكريم للخريجين.',
-    image: IMAGES.crimsonHatbox,
+    image: IMAGES.wWildGardenWrap,
   },
   {
     id: 'anniversary-surprises',
@@ -76,7 +76,7 @@ export const EVENT_SERVICES: EventService[] = [
     titleAr: 'مفاجآت الذكرى السنوية',
     descEn: 'Intimate suite and majlis transformations with candle paths and crimson roses.',
     descAr: 'تجهيز خاص للمجالس والأجنحة بالورود الحمراء وممرات الشموع.',
-    image: IMAGES.detailCrimsonPetals,
+    image: IMAGES.wPeachRoselilyWrap,
   },
   {
     id: 'proposal-setups',
@@ -84,7 +84,7 @@ export const EVENT_SERVICES: EventService[] = [
     titleAr: 'تجهيز طلب الزواج',
     descEn: 'Discreet highland or private garden floral arches designed for unforgettable moments.',
     descAr: 'أقواس زهور خاصة للحدائق والمنتجعات في أبها للحظات لا تُنسى.',
-    image: IMAGES.celebrationArch,
+    image: IMAGES.wPinkPlumTulips,
   },
   {
     id: 'bridal-bouquets',
@@ -92,7 +92,7 @@ export const EVENT_SERVICES: EventService[] = [
     titleAr: 'مسكات العرائس',
     descEn: 'Bespoke hand-tied bridal and bridesmaid florals matched to gown fabric and silhouette.',
     descAr: 'تصميم مسكات العروس والوصيفات بما يتناغم مع تفاصيل الفستان.',
-    image: IMAGES.heroAtelier,
+    image: IMAGES.wMoodyKraftAnthurium,
   },
   {
     id: 'table-centerpieces',
@@ -100,7 +100,7 @@ export const EVENT_SERVICES: EventService[] = [
     titleAr: 'تنسيقات طاولات الضيافة الفاخرة',
     descEn: 'Low-profile sculptural bowls, tall crystal risers, and seasonal taper candle pairings.',
     descAr: 'تنسيقات منخفضة ومرتفعة للطاولات مع حوامل شموع كريستالية.',
-    image: IMAGES.detailTableCenterpiece,
+    image: IMAGES.wGreenGlassVase,
   },
   {
     id: 'stage-floral',
@@ -108,7 +108,7 @@ export const EVENT_SERVICES: EventService[] = [
     titleAr: 'تنسيق المنصات والكوش',
     descEn: 'Architectural cascades framing wedding stages, speaker podiums, and honor seating.',
     descAr: 'شلالات زهور معمارية للمنصات الرئيسية ومقاعد التكريم.',
-    image: IMAGES.detailHydrangea,
+    image: IMAGES.wPedestalStandOrchids,
   },
   {
     id: 'corporate-events',
@@ -116,7 +116,7 @@ export const EVENT_SERVICES: EventService[] = [
     titleAr: 'الفعاليات والمؤتمرات الرسمية',
     descEn: 'Executive stage florals, VIP lounge vases, and branded gifting stations across Aseer.',
     descAr: 'تنسيق المنصات الرسمية وصالات كبار الشخصيات وهدايا المؤسسات.',
-    image: IMAGES.ivoryOrchid,
+    image: IMAGES.wWhiteCeramicGladiolus,
   },
   {
     id: 'hotel-restaurant',
@@ -124,7 +124,7 @@ export const EVENT_SERVICES: EventService[] = [
     titleAr: 'تزيين الفنادق والمطاعم',
     descEn: 'Weekly refreshed lobby sculptures and dining room botanical styling.',
     descAr: 'تصاميم أسبوعية متجددة لبهو الفنادق وطاولات المطاعم الراقية.',
-    image: IMAGES.detailOrchidCascade,
+    image: IMAGES.wProteaAlliumVase,
   },
   {
     id: 'ramadan-eid',
@@ -132,7 +132,7 @@ export const EVENT_SERVICES: EventService[] = [
     titleAr: 'ديكورات رمضان والعيد',
     descEn: 'Crescent floral arches, olive branches, lanterns, and Eid hospitality tables.',
     descAr: 'أقواس هلالية وأغصان زيتون وفوانيس وموائد ضيافة العيد.',
-    image: IMAGES.luxuryHamper,
+    image: IMAGES.wYellowOrchidReed,
   },
   {
     id: 'private-villa',
@@ -140,7 +140,7 @@ export const EVENT_SERVICES: EventService[] = [
     titleAr: 'حفلات الفلل والاستراحات الخاصة',
     descEn: 'Indoor-outdoor courtyard styling tailored to Abha villas and mountain terraces.',
     descAr: 'تنسيق الحدائق والمداخل والشرفات الجبلية في فلل أبها وعسير.',
-    image: IMAGES.celebrationArch,
+    image: IMAGES.wGreenSwanVase,
   },
   {
     id: 'car-flower',
@@ -148,7 +148,7 @@ export const EVENT_SERVICES: EventService[] = [
     titleAr: 'تزيين سيارات الزفاف والمناسبات',
     descEn: 'Paint-safe fresh rose hood ribbons and handle posies installed carefully at our boutique.',
     descAr: 'تزيين سيارات الزفاف بالورد الطبيعي وشرائط الحرير بطريقة آمنة للطلاء.',
-    image: IMAGES.detailIvoryHatbox,
+    image: IMAGES.wBlackMeshGarden,
   },
 ];
 
@@ -279,13 +279,13 @@ export const FAQ_ITEMS = [
     qEn: 'Do I need an account or online card payment to place an order?',
     qAr: 'هل أحتاج لإنشاء حساب أو الدفع الإلكتروني لإتمام الطلب؟',
     aEn: 'No account is required. Once you customize your bouquet and enter delivery details in Guest Checkout, your complete order is formatted directly into a WhatsApp message to our boutique team (0552772203), who confirm availability, exact timing, and convenient payment options.',
-    aAr: 'لا يتطلب الطلب أي تسجيل. بعد تخصيص باقتك وإدخال تفاصيل التوصيل، يتم تجهيز الطلب بالكامل في رسالة واتساب إلى فريق ونزة (0552772203) لتأكيد التوفر والموعد وخيارات الدفع.',
+    aAr: 'لا يتطلب الطلب أي تسجيل. بعد تخصيص باقتك وإدخال تفاصيل التوصيل، يتم تجهيز الطلب بالكامل في رسالة واتساب إلى فريق ونكة (0552772203) لتأكيد التوفر والموعد وخيارات الدفع.',
   },
   {
     qEn: 'Which cities and neighborhoods do you deliver to?',
     qAr: 'ما هي المناطق التي تغطيها خدمة التوصيل؟',
     aEn: 'Our boutique is in Al Mahalah, Abha. We serve Al Mahalah, Abha City, Khamis Mushait, Ahad Rafidah, and Al Soudah highland resorts. Delivery charges vary by distance and are complimentary on orders above 600 SAR.',
-    aAr: 'يقع بوتيك ونزة في أبها - المحالة. نغطي المحالة، أبها، خميس مشيط، أحد رفيدة، والسودة. التوصيل مجاني للطلبات فوق ٦٠٠ ر.س.',
+    aAr: 'يقع بوتيك ونكة في أبها - المحالة. نغطي المحالة، أبها، خميس مشيط، أحد رفيدة، والسودة. التوصيل مجاني للطلبات فوق ٦٠٠ ر.س.',
   },
   {
     qEn: 'Are same-day or midnight surprise deliveries guaranteed automatically?',

@@ -47,13 +47,13 @@ export function WishlistDrawer() {
             type="button"
             onClick={() => setWishlistDrawerOpen(false)}
             aria-label={isAr ? 'إغلاق المفضلة' : 'Close wishlist'}
-            className="p-1.5 text-[#5C5954] hover:text-[#252525] cursor-pointer"
+            className="w-10 h-10 -me-2 flex items-center justify-center text-[#5C5954] hover:text-[#252525] cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
-        <div className="flex-1 overflow-y-auto px-6 py-5 space-y-4">
+        <div className="flex-1 overflow-y-auto px-5 sm:px-6 py-5 safe-bottom-nav space-y-4">
           {savedProducts.length === 0 ? (
             <div className="py-16 text-center">
               <Heart className="w-10 h-10 mx-auto text-[#263D32]/30 mb-3 stroke-[1.25]" />
@@ -84,9 +84,9 @@ export function WishlistDrawer() {
                   <Link
                     to={`/product/${product.id}`}
                     onClick={() => setWishlistDrawerOpen(false)}
-                    className="w-20 h-20 shrink-0 bg-[#EFE9DF] overflow-hidden"
+                    className="w-16 h-20 shrink-0 bg-[#1B1F1D] overflow-hidden"
                   >
-                    <SmartImage src={product.images[0]} alt={name} />
+                    <SmartImage src={product.images[0]} alt={name} sizes="64px" />
                   </Link>
                   <div className="flex-1 min-w-0">
                     <div className="flex items-start justify-between gap-2">

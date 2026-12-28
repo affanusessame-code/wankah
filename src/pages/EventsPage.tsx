@@ -105,8 +105,8 @@ export function EventsPage() {
             </h1>
             <p className="text-sm sm:text-base text-[#FAF7F2]/80 leading-relaxed mb-8">
               {isAr
-                ? 'من حفلات الزفاف والخطوبة إلى تجمعات الفلل الخاصة والفعاليات الرسمية، يصمم فريق ونزة كل تفصيل ليناسب مكانك.'
-                : 'From wedding arches and engagement backdrops to private villa dinners and corporate receptions, Wanzah curates every botanical detail.'}
+                ? 'من حفلات الزفاف والخطوبة إلى تجمعات الفلل الخاصة والفعاليات الرسمية، يصمم فريق ونكة كل تفصيل ليناسب مكانك.'
+                : 'From wedding arches and engagement backdrops to private villa dinners and corporate receptions, Wankah curates every botanical detail.'}
             </p>
             <a
               href="#event-booking-form"
@@ -115,11 +115,14 @@ export function EventsPage() {
               {isAr ? 'اطلب تنسيق مناسبتك' : 'Request Event Consultation'}
             </a>
           </div>
-          <div className="lg:col-span-6 aspect-[16/10] overflow-hidden bg-[#1B2C24]">
+          <div className="lg:col-span-5 lg:col-start-8 aspect-[4/5] max-h-[580px] w-full overflow-hidden bg-[#18221D] border border-[#B79A68]/30">
             <SmartImage
-              src={IMAGES.celebrationArch}
-              alt={isAr ? 'تنسيق زهور للاحتفالات' : 'Wanzah luxury celebration floral arch'}
+              src={IMAGES.wPedestalStandOrchids}
+              alt={isAr ? 'تنسيق زهور للاحتفالات' : 'Wankah grand pedestal orchid and palm celebration sculpture'}
               loading="eager"
+              fetchPriority="high"
+              sizes="(max-width: 1024px) 100vw, 560px"
+              className="w-full h-full object-cover object-center"
             />
           </div>
         </div>
@@ -143,10 +146,11 @@ export function EventsPage() {
               className="border border-[#263D32]/15 bg-white/70 flex flex-col justify-between"
             >
               <div>
-                <div className="aspect-[4/3] overflow-hidden bg-[#EFE9DF]">
+                <div className="aspect-[4/5] overflow-hidden bg-[#1B1F1D]">
                   <SmartImage
                     src={svc.image}
                     alt={isAr ? svc.titleAr : svc.titleEn}
+                    className="w-full h-full object-cover object-center"
                   />
                 </div>
                 <div className="p-4">
@@ -260,8 +264,8 @@ export function EventsPage() {
           </h2>
           <p className="text-xs text-[#5C5954] mb-6">
             {isAr
-              ? 'ملاحظة: إرسال هذا النموذج يُعد طلباً مبدئياً، ولا يتأكد الحجز إلا بعد تواصل فريق ونزة وتأكيد التوفر.'
-              : 'Important: Submitting this form sends a booking request via WhatsApp. Bookings are confirmed only after Wanzah responds with availability.'}
+              ? 'ملاحظة: إرسال هذا النموذج يُعد طلباً مبدئياً، ولا يتأكد الحجز إلا بعد تواصل فريق ونكة وتأكيد التوفر.'
+              : 'Important: Submitting this form sends a booking request via WhatsApp. Bookings are confirmed only after Wankah responds with availability.'}
           </p>
 
           {formError && (

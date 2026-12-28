@@ -55,7 +55,7 @@ export function ContactPage() {
           {isAr ? BUSINESS_CONFIG.contact.locationAr : BUSINESS_CONFIG.contact.locationEn}
         </p>
         <h1 className="font-editorial text-4xl sm:text-5xl font-semibold text-[#252525]">
-          {isAr ? 'تواصل مع ونزة والاستفسارات الخاصة' : 'Contact, Boutique Map & Bespoke Inquiries'}
+          {isAr ? 'تواصل مع ونكة والاستفسارات الخاصة' : 'Contact, Boutique Map & Bespoke Inquiries'}
         </h1>
       </div>
 
@@ -174,7 +174,7 @@ export function ContactPage() {
                 </text>
               </g>
 
-              {/* Wanzah Boutique - Al Mahalah */}
+              {/* Wankah Boutique - Al Mahalah */}
               <g
                 className="cursor-pointer"
                 onClick={() => setMapFocus('boutique')}
@@ -187,7 +187,7 @@ export function ContactPage() {
                 />
                 <circle cx="400" cy="235" r="10" fill="#263D32" />
                 <text x="400" y="205" textAnchor="middle" fill="#263D32" fontSize="16" fontWeight="700">
-                  Wanzah Atelier · Al Mahalah
+                  Wankah Atelier · Al Mahalah
                 </text>
               </g>
 
@@ -212,8 +212,8 @@ export function ContactPage() {
               <span>
                 {mapFocus === 'boutique'
                   ? isAr
-                    ? 'بوتيك ونزة — أبها المحالة (التوصيل ٢٠ ر.س · الاستلام مجاني)'
-                    : 'Wanzah Boutique — Al Mahalah, Abha (20 SAR delivery · Free Pickup)'
+                    ? 'بوتيك ونكة — أبها المحالة (التوصيل ٢٠ ر.س · الاستلام مجاني)'
+                    : 'Wankah Boutique — Al Mahalah, Abha (20 SAR delivery · Free Pickup)'
                   : mapFocus === 'abha'
                     ? isAr
                       ? 'وسط أبها والمنسك (٢٥ ر.س · مجاني فوق ٦٠٠ ر.س)'

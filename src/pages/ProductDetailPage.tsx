@@ -11,6 +11,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { ProductCard } from '../components/ProductCard';
 import { SmartImage } from '../components/SmartImage';
+import { InstallmentWidgets } from '../components/PaymentMarks';
 import { BUSINESS_CONFIG } from '../config/business';
 import {
   ADDON_CATALOG,
@@ -217,9 +218,9 @@ export function ProductDetailPage() {
   };
 
   return (
-    <div className="max-w-[1440px] mx-auto px-6 lg:px-10 py-10 pb-28 md:pb-16">
+    <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-6 sm:py-10 pb-[calc(8.5rem+env(safe-area-inset-bottom,0px))] md:pb-16">
       {/* Breadcrumb */}
-      <nav aria-label="Breadcrumb" className="text-xs text-[#5C5954] mb-6 flex items-center gap-2">
+      <nav aria-label="Breadcrumb" className="text-xs text-[#5C5954] mb-4 sm:mb-6 flex items-center gap-2">
         <Link to="/" className="hover:text-[#263D32]">
           {copy.nav.home}
         </Link>
@@ -231,21 +232,23 @@ export function ProductDetailPage() {
         <span className="text-[#252525] truncate">{name}</span>
       </nav>
 
-      <div className="grid lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-start">
         {/* Sticky Image Gallery */}
-        <div className="lg:col-span-6 lg:sticky lg:top-24 space-y-4">
-          <div className="relative aspect-[4/3] bg-[#EFE9DF] overflow-hidden group">
+        <div className="min-w-0 lg:col-span-6 lg:sticky lg:top-24 space-y-4">
+          <div className="relative aspect-[4/5] bg-[#1B1F1D] overflow-hidden group border border-[#263D32]/12">
             <SmartImage
               src={product.images[activeImageIdx] ?? product.images[0]}
               alt={name}
               loading="eager"
-              className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+              fetchPriority="high"
+              sizes="(max-width: 1023px) 100vw, 660px"
+              className="w-full h-full object-cover object-center transition-transform duration-500 md:group-hover:scale-105"
             />
             <button
               type="button"
               onClick={() => setZoomOpen(true)}
               aria-label={isAr ? 'تكبير الصورة' : 'Zoom product image'}
-              className="absolute bottom-4 end-4 px-3 py-2 bg-[#FAF7F2]/90 text-[#252525] text-xs font-medium inline-flex items-center gap-1.5 hover:bg-white cursor-pointer"
+              className="absolute bottom-3 end-3 sm:bottom-4 sm:end-4 min-h-[38px] px-3 py-2 bg-[#FAF7F2]/95 text-[#252525] text-xs font-medium inline-flex items-center gap-1.5 hover:bg-white cursor-pointer"
             >
               <ZoomIn className="w-4 h-4" />
               <span>{isAr ? 'تكبير' : 'Zoom'}</span>
@@ -253,17 +256,17 @@ export function ProductDetailPage() {
           </div>
 
           {product.images.length > 1 && (
-            <div className="grid grid-cols-4 gap-3">
+            <div className="grid grid-cols-4 gap-2.5 sm:gap-3">
               {product.images.map((img, i) => (
                 <button
                   key={img + i}
                   type="button"
                   onClick={() => setActiveImageIdx(i)}
-                  className={`aspect-[4/3] overflow-hidden border cursor-pointer ${
+                  className={`aspect-[4/5] overflow-hidden bg-[#1B1F1D] border cursor-pointer ${
                     activeImageIdx === i ? 'border-[#263D32] ring-1 ring-[#263D32]' : 'border-transparent opacity-75 hover:opacity-100'
                   }`}
                 >
-                  <SmartImage src={img} alt={`${name} ${i + 1}`} />
+                  <SmartImage src={img} alt={`${name} ${i + 1}`} sizes="(max-width: 639px) 25vw, 150px" />
                 </button>
               ))}
             </div>
@@ -302,7 +305,7 @@ export function ProductDetailPage() {
         </div>
 
         {/* Contiguous Customization & Purchase Module */}
-        <div className="lg:col-span-6 space-y-8">
+        <div className="min-w-0 lg:col-span-6 space-y-8">
           <div className="pb-6 border-b border-[#263D32]/12">
             <div className="flex items-center justify-between gap-2 text-xs text-[#5C5954] mb-2">
               <span>
@@ -332,6 +335,12 @@ export function ProductDetailPage() {
                 ({isAr ? 'السعر الأساسي' : 'Base'}: {formatCurrency(product.basePriceSar, language)})
               </span>
             </div>
+
+            <InstallmentWidgets
+              totalSar={totalPriceSar}
+              language={language}
+              priceToBeConfirmed={customizationPricing.priceToBeConfirmed}
+            />
           </div>
 
           {/* 1. Size */}
@@ -475,8 +484,8 @@ export function ProductDetailPage() {
           </div>
 
           {/* 5. Ribbon & Presentation */}
-          <div className="grid sm:grid-cols-2 gap-6">
-            <div>
+          <div className="grid sm:grid-cols-2 gap-6 min-w-0">
+            <div className="min-w-0">
               <label className="block text-xs font-semibold uppercase tracking-wider text-[#252525] mb-2.5">
                 {isAr ? '٥. لون الشريط' : '5. Ribbon Color'}
               </label>
@@ -486,7 +495,7 @@ export function ProductDetailPage() {
                     key={r.id}
                     type="button"
                     onClick={() => setRibbonId(r.id)}
-                    className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 border text-xs cursor-pointer ${
+                    className={`inline-flex items-center gap-1.5 min-h-[38px] px-2.5 py-1.5 border text-xs cursor-pointer ${
                       ribbonId === r.id
                         ? 'border-[#263D32] bg-[#F2ECE2] font-semibold'
                         : 'border-[#263D32]/20 bg-white'
@@ -502,11 +511,11 @@ export function ProductDetailPage() {
               </div>
             </div>
 
-            <div>
+            <div className="min-w-0">
               <label className="block text-xs font-semibold uppercase tracking-wider text-[#252525] mb-2.5">
                 {isAr ? '٦. طريقة التقديم' : '6. Presentation'}
               </label>
-              <div className="grid grid-cols-2 gap-2">
+              <div className="grid grid-cols-2 gap-2 min-w-0">
                 {PRESENTATION_OPTIONS.filter((p) =>
                   product.compatiblePresentations.includes(p.id),
                 ).map((p) => (
@@ -514,7 +523,7 @@ export function ProductDetailPage() {
                     key={p.id}
                     type="button"
                     onClick={() => setPresentationId(p.id)}
-                    className={`px-3 py-2 border text-xs text-start cursor-pointer ${
+                    className={`min-w-0 px-3 py-2 border text-xs text-start cursor-pointer ${
                       presentationId === p.id
                         ? 'border-[#263D32] bg-[#263D32] text-[#FAF7F2]'
                         : 'border-[#263D32]/20 bg-white'
@@ -533,11 +542,11 @@ export function ProductDetailPage() {
           </div>
 
           {/* 7. Optional Add-ons */}
-          <div className="pt-4 border-t border-[#263D32]/12">
+          <div className="pt-4 border-t border-[#263D32]/12 min-w-0">
             <h2 className="text-xs font-semibold uppercase tracking-wider text-[#252525] mb-3">
               {isAr ? '٧. إضافات وهدايا اختيارية' : '7. Optional Luxury Add-Ons'}
             </h2>
-            <div className="grid sm:grid-cols-2 gap-3">
+            <div className="grid sm:grid-cols-2 gap-3 min-w-0">
               {ADDON_CATALOG.map((addon) => {
                 const selectedQty =
                   addons.find((a) => a.addonId === addon.id)?.quantity ?? 0;
@@ -546,14 +555,14 @@ export function ProductDetailPage() {
                 return (
                   <div
                     key={addon.id}
-                    className={`p-3 border flex items-center gap-3 ${
+                    className={`min-w-0 p-3 border flex items-center gap-3 ${
                       selectedQty > 0
                         ? 'border-[#263D32] bg-[#F2ECE2]/60'
                         : 'border-[#263D32]/15 bg-white'
                     }`}
                   >
                     <div className="w-12 h-12 shrink-0 bg-[#EFE9DF] overflow-hidden">
-                      <SmartImage src={addon.image} alt={addonName} />
+                      <SmartImage src={addon.image} alt={addonName} sizes="48px" />
                     </div>
                     <div className="flex-1 min-w-0">
                       <div className="text-xs font-medium text-[#252525] truncate">
@@ -801,9 +810,9 @@ export function ProductDetailPage() {
       )}
 
       {/* Sticky Mobile Purchase Bar */}
-      <div className="md:hidden fixed bottom-14 inset-x-0 z-30 bg-[#FAF7F2] border-t border-[#263D32]/20 px-4 py-2.5 flex items-center justify-between gap-3">
-        <div className="tabular-nums">
-          <span className="block text-[10px] text-[#5C5954]">{name}</span>
+      <div className="md:hidden fixed sticky-above-nav inset-x-0 z-30 bg-[#FAF7F2]/98 border-t border-[#263D32]/20 px-4 py-2.5 flex items-center justify-between gap-3">
+        <div className="tabular-nums min-w-0">
+          <span className="block text-[10px] text-[#5C5954] truncate">{name}</span>
           <span className="text-sm font-semibold text-[#263D32]">
             {customizationPricing.priceToBeConfirmed
               ? copy.common.priceTbc
@@ -813,7 +822,7 @@ export function ProductDetailPage() {
         <button
           type="button"
           onClick={handleAddToBag}
-          className="px-5 py-2.5 bg-[#263D32] text-[#FAF7F2] text-xs font-medium shrink-0"
+          className="min-h-[42px] px-5 py-2.5 bg-[#263D32] text-[#FAF7F2] text-xs font-medium shrink-0 cursor-pointer"
         >
           {copy.common.addToBag}
         </button>
@@ -836,7 +845,7 @@ export function ProductDetailPage() {
             <X className="w-6 h-6" />
           </button>
           <div
-            className="max-w-4xl w-full aspect-[4/3] bg-[#181818]"
+            className="max-w-xl w-full aspect-[4/5] bg-[#181818]"
             onClick={(e) => e.stopPropagation()}
           >
             <SmartImage

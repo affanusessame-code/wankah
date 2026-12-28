@@ -31,26 +31,26 @@ export function SearchModal() {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-start justify-center pt-16 sm:pt-24 px-4"
+      className="fixed inset-0 z-50 flex items-start justify-center pt-6 sm:pt-24 px-3 sm:px-4"
       role="dialog"
       aria-modal="true"
-      aria-label={isAr ? 'بحث في الكتالوج' : 'Search Wanzah catalog'}
+      aria-label={isAr ? 'بحث في الكتالوج' : 'Search Wankah catalog'}
     >
       <div
-        className="fixed inset-0 bg-black/50 backdrop-blur-xs"
+        className="fixed inset-0 bg-black/50 md:backdrop-blur-xs"
         onClick={() => setSearchModalOpen(false)}
       />
 
-      <div className="relative z-10 w-full max-w-2xl bg-[#FAF7F2] border border-[#263D32]/20 shadow-2xl p-6 sm:p-8">
+      <div className="relative z-10 w-full max-w-2xl max-h-[88svh] flex flex-col bg-[#FAF7F2] border border-[#263D32]/20 shadow-2xl p-4 sm:p-8">
         <div className="flex items-center justify-between mb-4">
           <h2 className="font-editorial text-2xl font-semibold text-[#252525]">
-            {isAr ? 'ابحث في تشكيلة ونزة' : 'Search the Wanzah Atelier'}
+            {isAr ? 'ابحث في تشكيلة ونكة' : 'Search the Wankah Atelier'}
           </h2>
           <button
             type="button"
             onClick={() => setSearchModalOpen(false)}
             aria-label={isAr ? 'إغلاق البحث' : 'Close search'}
-            className="p-1.5 text-[#5C5954] hover:text-[#252525] cursor-pointer"
+            className="w-10 h-10 -me-2 flex items-center justify-center text-[#5C5954] hover:text-[#252525] cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
@@ -113,8 +113,8 @@ export function SearchModal() {
                   onClick={() => setSearchModalOpen(false)}
                   className="flex items-center gap-4 p-2 hover:bg-[#F2ECE2] transition-colors"
                 >
-                  <div className="w-16 h-12 shrink-0 bg-[#EFE9DF] overflow-hidden">
-                    <SmartImage src={p.images[0]} alt={name} />
+                  <div className="w-12 h-16 shrink-0 bg-[#1B1F1D] overflow-hidden">
+                    <SmartImage src={p.images[0]} alt={name} sizes="48px" />
                   </div>
                   <div className="flex-1 min-w-0">
                     <div className="font-editorial text-lg font-semibold truncate">{name}</div>

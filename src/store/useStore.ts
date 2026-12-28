@@ -2,7 +2,7 @@ import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import type { CartItem, Language } from '../types/floral';
 
-interface WanzahState {
+interface WankahState {
   language: Language;
   selectedAreaId: string;
   promoBannerDismissed: boolean;
@@ -51,7 +51,7 @@ function areCartConfigurationsEqual(
   );
 }
 
-export const useWanzahStore = create<WanzahState>()(
+export const useWanzahStore = create<WankahState>()(
   persist(
     (set, get) => ({
       language: 'en',
@@ -142,7 +142,7 @@ export const useWanzahStore = create<WanzahState>()(
       },
     }),
     {
-      name: 'wanzah-boutique-v1',
+      name: 'wankah-boutique-v1',
       // Persist cart & wishlist only (no sensitive recipient/address fields)
       partialize: (state) => ({
         language: state.language,

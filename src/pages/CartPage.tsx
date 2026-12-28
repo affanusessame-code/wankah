@@ -2,6 +2,7 @@ import { ArrowRight, Minus, Pencil, Plus, ShoppingBag, Trash2 } from 'lucide-rea
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { SmartImage } from '../components/SmartImage';
+import { AcceptedPaymentMarks, InstallmentWidgets } from '../components/PaymentMarks';
 import { BUSINESS_CONFIG } from '../config/business';
 import {
   ADDON_CATALOG,
@@ -70,9 +71,9 @@ export function CartPage() {
   }
 
   return (
-    <div className="max-w-[1440px] mx-auto px-6 lg:px-10 py-12 pb-28 md:pb-16">
-      <div className="pb-6 border-b border-[#263D32]/12 mb-8 flex flex-wrap items-end justify-between gap-4">
-        <h1 className="font-editorial text-4xl font-semibold text-[#252525]">
+    <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-8 sm:py-12 pb-[calc(8.5rem+env(safe-area-inset-bottom,0px))] md:pb-16">
+      <div className="pb-6 border-b border-[#263D32]/12 mb-6 sm:mb-8 flex flex-wrap items-end justify-between gap-4">
+        <h1 className="font-editorial text-3xl sm:text-4xl font-semibold text-[#252525]">
           {isAr ? 'حقيبة التسوق' : 'Shopping Bag'}
         </h1>
         <Link to="/shop" className="text-xs text-[#263D32] underline underline-offset-4">
@@ -98,8 +99,8 @@ export function CartPage() {
                 key={item.cartItemId}
                 className="p-5 bg-white border border-[#263D32]/15 flex flex-col sm:flex-row gap-5"
               >
-                <div className="w-full sm:w-36 aspect-[4/3] shrink-0 bg-[#EFE9DF] overflow-hidden">
-                  <SmartImage src={item.image} alt={name} />
+                <div className="w-full sm:w-28 aspect-[4/5] shrink-0 bg-[#1B1F1D] overflow-hidden">
+                  <SmartImage src={item.image} alt={name} sizes="(max-width: 639px) 100vw, 112px" className="w-full h-full object-cover object-center" />
                 </div>
 
                 <div className="flex-1">
@@ -292,6 +293,12 @@ export function CartPage() {
             </div>
           </div>
 
+          <InstallmentWidgets
+            totalSar={summary.estimatedTotalSar}
+            language={language}
+            priceToBeConfirmed={summary.hasPriceToBeConfirmed}
+          />
+
           <Link
             to="/checkout"
             className="w-full py-3.5 bg-[#263D32] text-[#FAF7F2] text-xs font-semibold uppercase tracking-wider hover:bg-[#1B2C24] flex items-center justify-center gap-2"
@@ -299,12 +306,19 @@ export function CartPage() {
             <span>{copy.common.proceedCheckout}</span>
             <ArrowRight className="w-4 h-4 rtl:rotate-180" />
           </Link>
+
+          <div className="pt-2 border-t border-[#263D32]/10 space-y-1.5">
+            <span className="block text-[11px] text-[#5C5954]">
+              {isAr ? 'طرق الدفع المتاحة الآن:' : 'Available Payment Options:'}
+            </span>
+            <AcceptedPaymentMarks mode="direct" compact />
+          </div>
         </aside>
       </div>
 
       {/* Sticky Mobile Checkout Button */}
-      <div className="md:hidden fixed bottom-14 inset-x-0 z-30 bg-[#FAF7F2] border-t border-[#263D32]/20 px-4 py-2.5 flex items-center justify-between gap-3">
-        <div className="tabular-nums">
+      <div className="md:hidden fixed sticky-above-nav inset-x-0 z-30 bg-[#FAF7F2]/98 border-t border-[#263D32]/20 px-4 py-2.5 flex items-center justify-between gap-3">
+        <div className="tabular-nums min-w-0">
           <span className="block text-[10px] text-[#5C5954]">
             {isAr ? 'الإجمالي التقديري' : 'Estimated Total'}
           </span>
@@ -314,7 +328,7 @@ export function CartPage() {
         </div>
         <Link
           to="/checkout"
-          className="px-5 py-2.5 bg-[#263D32] text-[#FAF7F2] text-xs font-medium shrink-0"
+          className="min-h-[42px] px-5 py-2.5 bg-[#263D32] text-[#FAF7F2] text-xs font-medium inline-flex items-center shrink-0"
         >
           {copy.common.proceedCheckout}
         </Link>

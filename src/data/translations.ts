@@ -134,16 +134,16 @@ export const UI_COPY: Record<
       eventsSub:
         'From intimate villa dinners in Abha to grand wedding stages, we design atmospheric botanical installations.',
       eventsCta: 'Plan Your Celebration',
-      storyTitle: 'The Wanzah Craft',
+      storyTitle: 'The Wankah Craft',
       storyBody:
-        'Rooted in Al Mahalah, Abha, Wanzah pairs Parisian floral discipline with Saudi hospitality. Every arrangement is conditioned by hand, wrapped in weighted linen and matte Korean paper, and finished with a handwritten card before dispatch.',
+        'Rooted in Al Mahalah, Abha, Wankah pairs Parisian floral discipline with Saudi hospitality. Every arrangement is conditioned by hand, wrapped in weighted linen and matte Korean paper, and finished with a handwritten card before dispatch.',
       storyCta: 'Read Our Story',
       galleryTitle: 'From the Atelier',
       gallerySub: 'Recent botanical compositions and celebration styling from our studio.',
-      followInstagram: 'Follow @wanzah.flowers',
+      followInstagram: 'Follow @wankah.flowers',
       reviewsTitle: 'Client Reflections',
       reviewsEmptyNote:
-        'Wanzah publishes only verified client reflections shared directly after delivery. No fabricated scores or synthetic reviews appear here.',
+        'Wankah publishes only verified client reflections shared directly after delivery. No fabricated scores or synthetic reviews appear here.',
       craftStandardsTitle: 'Atelier Standards',
     },
     common: {
@@ -176,7 +176,7 @@ export const UI_COPY: Record<
       privacyPolicy: 'Privacy Policy',
       flowerCare: 'Flower Care Guide',
       whatsappConcierge: 'WhatsApp Concierge',
-      copyright: 'Wanzah Floral Boutique · Al Mahalah, Abha',
+      copyright: 'Wankah Floral Boutique · Al Mahalah, Abha',
     },
   },
   ar: {
@@ -198,7 +198,7 @@ export const UI_COPY: Record<
       deliverTo: 'التوصيل إلى',
     },
     hero: {
-      kicker: 'أبها - المحالة · أتيليه ونزة للزهور والاحتفالات',
+      kicker: 'أبها - المحالة · أتيليه ونكة للزهور والاحتفالات',
       headline: 'كل زهرة تروي حكاية.',
       supporting: 'زهور مُنسّقة يدوياً بعناية، هدايا استثنائية واحتفالات لا تُنسى.',
       primaryCta: 'استكشف المجموعة',
@@ -208,7 +208,7 @@ export const UI_COPY: Record<
       occasionsTitle: 'تسوّق حسب المناسبة',
       occasionsSub: 'تنسيقات نباتية مختارة لأجمل اللحظات والمناسبات الخاصة.',
       viewAllOccasions: 'عرض جميع المناسبات (٢٠)',
-      curatedTitle: 'مختارات ونزة المميزة',
+      curatedTitle: 'مختارات ونكة المميزة',
       curatedSub: 'باقات مُنسّقة يومياً بأجود أنواع الورد الأوروبي والأزهار الموسمية.',
       luxuryTitle: 'المجموعة الفاخرة الحصرية',
       luxurySub: 'تصاميم ورد فخمة، أزهار أوركيد نادرة، صناديق فاخرة، وستاندات احتفالية.',
@@ -221,16 +221,16 @@ export const UI_COPY: Record<
       eventsTitle: 'الاحتفالات وتنسيق المناسبات',
       eventsSub: 'من حفلات الزفاف والخطوبة إلى المناسبات الخاصة والفعاليات الرسمية في عسير.',
       eventsCta: 'خطط لاحتفالك',
-      storyTitle: 'حرفية ونزة',
+      storyTitle: 'حرفية ونكة',
       storyBody:
-        'في قلب المحالة بأبها، تجمع ونزة بين دقة التنسيق الباريسي وكرم الضيافة السعودي. تُعتنى كل ساق زهرة يدوياً وتُغلف بأفخر الأقمشة والورق مع بطاقة إهداء مكتوبة بعناية.',
+        'في قلب المحالة بأبها، تجمع ونكة بين دقة التنسيق الباريسي وكرم الضيافة السعودي. تُعتنى كل ساق زهرة يدوياً وتُغلف بأفخر الأقمشة والورق مع بطاقة إهداء مكتوبة بعناية.',
       storyCta: 'اقرأ قصتنا',
       galleryTitle: 'من داخل الأتيليه',
-      gallerySub: 'أحدث التنسيقات وإبداعات الاحتفالات من استوديو ونزة.',
+      gallerySub: 'أحدث التنسيقات وإبداعات الاحتفالات من استوديو ونكة.',
       followInstagram: 'تابعنا على إنستغرام',
       reviewsTitle: 'انطباعات عملائنا',
       reviewsEmptyNote:
-        'تنشر ونزة فقط التقييمات الموثقة التي يشاركها العملاء بعد التسليم دون أي تقييمات أو أرقام مصطنعة.',
+        'تنشر ونكة فقط التقييمات الموثقة التي يشاركها العملاء بعد التسليم دون أي تقييمات أو أرقام مصطنعة.',
       craftStandardsTitle: 'معايير الأتيليه',
     },
     common: {
@@ -263,7 +263,7 @@ export const UI_COPY: Record<
       privacyPolicy: 'سياسة الخصوصية',
       flowerCare: 'دليل العناية بالزهور',
       whatsappConcierge: 'خدمة عملاء واتساب',
-      copyright: 'بوتيك ونزة للزهور · أبها - المحالة',
+      copyright: 'بوتيك ونكة للزهور · أبها - المحالة',
     },
   },
 };

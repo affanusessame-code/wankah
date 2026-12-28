@@ -15,6 +15,7 @@ import {
   formatCurrency,
 } from '../utils/pricing';
 import { SmartImage } from './SmartImage';
+import { AcceptedPaymentMarks } from './PaymentMarks';
 
 export function CartDrawer() {
   const {
@@ -62,7 +63,7 @@ export function CartDrawer() {
             type="button"
             onClick={() => setCartDrawerOpen(false)}
             aria-label={isAr ? 'إغلاق الحقيبة' : 'Close bag'}
-            className="p-1.5 text-[#5C5954] hover:text-[#252525] cursor-pointer"
+            className="w-10 h-10 -me-2 flex items-center justify-center text-[#5C5954] hover:text-[#252525] cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
@@ -105,8 +106,8 @@ export function CartDrawer() {
                   key={item.cartItemId}
                   className="pb-5 border-b border-[#263D32]/12 flex gap-4"
                 >
-                  <div className="w-20 h-20 shrink-0 bg-[#EFE9DF] overflow-hidden">
-                    <SmartImage src={item.image} alt={itemName} />
+                  <div className="w-16 h-20 shrink-0 bg-[#1B1F1D] overflow-hidden">
+                    <SmartImage src={item.image} alt={itemName} sizes="64px" />
                   </div>
 
                   <div className="flex-1 min-w-0">
@@ -216,7 +217,7 @@ export function CartDrawer() {
 
         {/* Footer */}
         {cart.length > 0 && (
-          <div className="p-6 border-t border-[#263D32]/12 bg-[#F2ECE2]/60 space-y-3">
+          <div className="p-5 sm:p-6 pb-[calc(1.25rem+env(safe-area-inset-bottom,0px))] border-t border-[#263D32]/12 bg-[#F2ECE2]/60 space-y-3">
             <div className="flex items-center justify-between text-xs text-[#5C5954]">
               <span>{isAr ? 'المنتجات والتخصيص' : 'Products & Customizations'}</span>
               <span className="tabular-nums">
@@ -245,18 +246,21 @@ export function CartDrawer() {
               <Link
                 to="/cart"
                 onClick={() => setCartDrawerOpen(false)}
-                className="py-3 text-center border border-[#263D32] text-[#263D32] text-xs font-medium hover:bg-[#263D32]/5"
+                className="min-h-[44px] py-3 text-center border border-[#263D32] text-[#263D32] text-xs font-medium hover:bg-[#263D32]/5 flex items-center justify-center"
               >
                 {copy.common.viewFullCart}
               </Link>
               <Link
                 to="/checkout"
                 onClick={() => setCartDrawerOpen(false)}
-                className="py-3 text-center bg-[#263D32] text-[#FAF7F2] text-xs font-medium hover:bg-[#1B2C24] inline-flex items-center justify-center gap-1.5"
+                className="min-h-[44px] py-3 text-center bg-[#263D32] text-[#FAF7F2] text-xs font-medium hover:bg-[#1B2C24] inline-flex items-center justify-center gap-1.5"
               >
                 <span>{copy.common.proceedCheckout}</span>
                 <ArrowRight className="w-3.5 h-3.5 rtl:rotate-180" />
               </Link>
+            </div>
+            <div className="pt-2 flex justify-center">
+              <AcceptedPaymentMarks mode="direct" compact />
             </div>
           </div>
         )}

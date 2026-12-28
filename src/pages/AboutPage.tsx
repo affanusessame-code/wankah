@@ -18,13 +18,13 @@ export function AboutPage() {
           </p>
           <h1 className="font-editorial text-4xl sm:text-5xl font-semibold text-[#252525] leading-tight">
             {isAr
-              ? 'حكاية ونزة: أناقة التنسيق وكرم الضيافة.'
-              : 'The Wanzah Story: Craftsmanship Rooted in Abha.'}
+              ? 'حكاية ونكة: أناقة التنسيق وكرم الضيافة.'
+              : 'The Wankah Story: Craftsmanship Rooted in Abha.'}
           </h1>
           <p className="text-base text-[#5C5954] leading-relaxed">
             {isAr
-              ? 'في حي المحالة بمدينة أبها، نشأت ونزة لتقدم تجربة إهداء وتنسيق زهور ترتقي إلى مستوى دور الأزياء والعطور العالمية. ننتقي يومياً أجود الورود الإكوادورية والبيوني الهولندي والأوركيد النادر لنصيغ باقات تحمل مشاعر صادقة.'
-              : 'Nestled in Al Mahalah, Abha, Wanzah was founded to bring Parisian botanical discipline together with the warmth of Saudi hospitality. Every morning, our florists hand-select Ecuadorian roses, Dutch peonies, and sculptural orchids to craft arrangements with architectural restraint and lasting beauty.'}
+              ? 'في حي المحالة بمدينة أبها، نشأت ونكة لتقدم تجربة إهداء وتنسيق زهور ترتقي إلى مستوى دور الأزياء والعطور العالمية. ننتقي يومياً أجود الورود الإكوادورية والبيوني الهولندي والأوركيد النادر لنصيغ باقات تحمل مشاعر صادقة.'
+              : 'Nestled in Al Mahalah, Abha, Wankah was founded to bring Parisian botanical discipline together with the warmth of Saudi hospitality. Every morning, our florists hand-select Ecuadorian roses, Dutch peonies, and sculptural orchids to craft arrangements with architectural restraint and lasting beauty.'}
           </p>
           <p className="text-sm text-[#5C5954] leading-relaxed">
             {isAr
@@ -49,17 +49,19 @@ export function AboutPage() {
           </div>
         </div>
 
-        <div className="lg:col-span-6 grid grid-cols-2 gap-4">
-          <div className="aspect-[4/3] bg-[#EFE9DF] overflow-hidden">
+        <div className="lg:col-span-6 grid grid-cols-2 gap-4 items-start">
+          <div className="aspect-[4/5] bg-[#1B1F1D] border border-[#263D32]/15 overflow-hidden">
             <SmartImage
-              src={IMAGES.heroAtelier}
-              alt={isAr ? 'أتيليه ونزة في المحالة' : 'Wanzah floral atelier table'}
+              src={IMAGES.wWhiteBlossomPedestal}
+              alt={isAr ? 'أتيليه ونكة في المحالة' : 'Wankah white blossom arrangement on fluted pedestal'}
+              className="w-full h-full object-cover object-center"
             />
           </div>
-          <div className="aspect-[4/3] bg-[#EFE9DF] overflow-hidden mt-8">
+          <div className="aspect-[4/5] bg-[#1B1F1D] border border-[#263D32]/15 overflow-hidden mt-10">
             <SmartImage
-              src={IMAGES.luxuryHamper}
-              alt={isAr ? 'تفاصيل التغليف والهدايا' : 'Luxury gifting ensemble'}
+              src={IMAGES.wRibbedVaseAnthurium}
+              alt={isAr ? 'تفاصيل التغليف والفازات الفاخرة' : 'Wankah fluted crystal vase with anthurium and ranunculus'}
+              className="w-full h-full object-cover object-center"
             />
           </div>
         </div>

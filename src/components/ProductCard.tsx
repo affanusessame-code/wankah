@@ -85,7 +85,7 @@ export function ProductCard({ product, darkSurface = false }: ProductCardProps) 
       className={`group flex flex-col justify-between transition-transform duration-200 hover:-translate-y-0.5 ${cardSurface}`}
     >
       <div>
-        <div className="relative aspect-[4/3] overflow-hidden bg-[#EFE9DF]">
+        <div className="relative aspect-[4/5] overflow-hidden bg-[#1B1F1D]">
           <Link
             to={`/product/${product.id}`}
             aria-label={name}
@@ -94,7 +94,8 @@ export function ProductCard({ product, darkSurface = false }: ProductCardProps) 
             <SmartImage
               src={product.images[0]}
               alt={name}
-              className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+              sizes="(max-width: 639px) 100vw, (max-width: 1024px) 50vw, 440px"
+              className="w-full h-full object-cover object-center transition-transform duration-500 md:group-hover:scale-[1.04]"
             />
           </Link>
 
@@ -107,7 +108,7 @@ export function ProductCard({ product, darkSurface = false }: ProductCardProps) 
                   ? `${isAr ? 'إزالة من المفضلة' : 'Remove from wishlist'}: ${name}`
                   : `${isAr ? 'إضافة للمفضلة' : 'Add to wishlist'}: ${name}`
               }
-              className="w-9 h-9 flex items-center justify-center bg-[#FAF7F2]/90 text-[#252525] hover:bg-[#FAF7F2] transition-colors focus-visible:outline-2 focus-visible:outline-[#263D32]"
+              className="w-10 h-10 flex items-center justify-center bg-[#FAF7F2]/95 text-[#252525] hover:bg-[#FAF7F2] transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-[#263D32]"
             >
               <Heart
                 className={`w-4 h-4 ${
@@ -119,14 +120,14 @@ export function ProductCard({ product, darkSurface = false }: ProductCardProps) 
               type="button"
               onClick={() => setQuickViewProductId(product.id)}
               aria-label={`${copy.common.quickView}: ${name}`}
-              className="w-9 h-9 flex items-center justify-center bg-[#FAF7F2]/90 text-[#252525] hover:bg-[#FAF7F2] transition-colors focus-visible:outline-2 focus-visible:outline-[#263D32]"
+              className="w-10 h-10 flex items-center justify-center bg-[#FAF7F2]/95 text-[#252525] hover:bg-[#FAF7F2] transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-[#263D32]"
             >
               <Eye className="w-4 h-4 stroke-[1.5]" />
             </button>
           </div>
         </div>
 
-        <div className="p-5 pb-3">
+        <div className="p-4 sm:p-5 pb-3">
           {/* Clean unboxed metadata line — zero pills */}
           <div className={`flex items-center justify-between gap-2 text-xs ${mutedColor} mb-1.5`}>
             <span className="truncate">
@@ -151,7 +152,7 @@ export function ProductCard({ product, darkSurface = false }: ProductCardProps) 
         </div>
       </div>
 
-      <div className="px-5 pb-5 pt-2">
+      <div className="px-4 sm:px-5 pb-4 sm:pb-5 pt-2">
         <div className={`text-xs ${mutedColor} mb-3 truncate`}>
           {copy.common.sizesAvailable}: {sizeLabels}
         </div>
@@ -167,7 +168,7 @@ export function ProductCard({ product, darkSurface = false }: ProductCardProps) 
           <button
             type="button"
             onClick={handleQuickAdd}
-            className={`inline-flex items-center gap-2 px-4 py-2 text-xs font-medium tracking-wide whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
+            className={`inline-flex items-center justify-center gap-2 min-h-[42px] px-4 py-2 text-xs font-medium tracking-wide whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
               darkSurface
                 ? 'bg-[#B79A68] text-[#1B2C24] hover:bg-[#C8AD7E]'
                 : 'bg-[#263D32] text-[#FAF7F2] hover:bg-[#1B2C24]'

@@ -9,10 +9,12 @@ import {
 import type {
   CartItem,
   CheckoutFormState,
+  CheckoutPaymentMethod,
   DeliveryMethod,
   Language,
 } from '../types/floral';
 import { calculateCartItemTotals, calculateCartSummary } from './pricing';
+import { getPaymentMethodDisplayName } from './payment';
 
 export function generateOrderReference(): string {
   const randomDigits = Math.floor(10000 + Math.random() * 90000);
@@ -53,8 +55,9 @@ export function buildWhatsAppOrderMessage(params: {
   checkout: CheckoutFormState;
   language: Language;
   originUrl: string;
+  paymentMethod?: CheckoutPaymentMethod;
 }): string {
-  const { orderRef, items, checkout, language, originUrl } = params;
+  const { orderRef, items, checkout, language, originUrl, paymentMethod } = params;
   const isAr = language === 'ar';
   const summary = calculateCartSummary({
     items,
@@ -266,13 +269,66 @@ export function buildWhatsAppOrderMessage(params: {
   );
   lines.push(divider);
 
+  if (paymentMethod) {
+    lines.push(isAr ? '*طريقة الدفع المختارة*' : '*PREFERRED PAYMENT METHOD*');
+    lines.push(`${isAr ? 'الوسيلة' : 'Method'}: ${getPaymentMethodDisplayName(paymentMethod, language)}`);
+    if (
+      checkout.paymentReference?.trim() &&
+      (paymentMethod === 'bank-transfer' || paymentMethod === 'stc-pay-direct')
+    ) {
+      lines.push(
+        `${isAr ? 'مرجع التحويل / اسم المحوّل' : 'Transfer Reference / Sender'}: ${checkout.paymentReference.trim()}`,
+      );
+    }
+    if (paymentMethod === 'payment-link') {
+      lines.push(
+        isAr
+          ? 'المطلوب: يرجى إرسال رابط دفع / فاتورة مباشرة لهذا الطلب.'
+          : 'Request: Please reply with a one-click invoice / payment link for this order.',
+      );
+    } else if (paymentMethod === 'bank-transfer') {
+      lines.push(
+        BUSINESS_CONFIG.directPayments.bankTransfer.iban.trim()
+          ? isAr
+            ? 'سأرسل إيصال التحويل البنكي بعد مراجعة التأكيد.'
+            : 'I will share the bank transfer receipt to confirm the order.'
+          : isAr
+            ? 'المطلوب: يرجى تزويدي برقم الآيبان (IBAN) لإتمام التحويل البنكي.'
+            : 'Request: Please share your bank IBAN details so I can complete the transfer.',
+      );
+    } else if (paymentMethod === 'stc-pay-direct') {
+      lines.push(
+        BUSINESS_CONFIG.directPayments.stcPay.number.trim()
+          ? isAr
+            ? 'سأرسل إيصال تحويل STC Pay لتأكيد الطلب.'
+            : 'I will share the STC Pay transfer receipt to confirm the order.'
+          : isAr
+            ? 'المطلوب: يرجى تزويدي برقم STC Pay الفعّال لإتمام التحويل.'
+            : 'Request: Please share your active STC Pay number so I can complete the transfer.',
+      );
+    } else if (paymentMethod === 'pay-on-pickup') {
+      lines.push(
+        isAr
+          ? 'سأقوم بالدفع عند استلام الطلب من بوتيك ونكة (أبها - المحالة).'
+          : 'I will pay upon collection at Wankah Boutique (Al Mahalah, Abha).',
+      );
+    } else if (paymentMethod === 'cash-on-delivery') {
+      lines.push(
+        isAr
+          ? 'سيتم الدفع عند التوصيل داخل أبها والمحالة بعد تأكيد الموعد.'
+          : 'Payment will be settled upon delivery in Abha once confirmed.',
+      );
+    }
+    lines.push(divider);
+  }
+
   if (isAr) {
     lines.push('يرجى تأكيد توفر المنتجات وموعد التوصيل وتفاصيل الدفع.');
-    lines.push('ملاحظة: الطلب يُعد مؤكداً فقط بعد رد فريق ونزة.');
+    lines.push('ملاحظة: الطلب يُعد مؤكداً فقط بعد رد فريق ونكة.');
     lines.push('شكراً لكم! 🌷');
   } else {
     lines.push('Please confirm product availability, delivery timing and payment arrangements.');
-    lines.push('Note: Delivery slots and custom items are confirmed once Wanzah responds.');
+    lines.push('Note: Delivery slots and custom items are confirmed once Wankah responds.');
     lines.push('Thank you! 🌷');
   }
 
@@ -329,8 +385,8 @@ export function buildEventBookingWhatsAppMessage(params: {
     `${isAr ? 'تعليمات إضافية' : 'Additional Instructions'}: ${params.instructions || '-'}`,
     '━━━━━━━━━━━━━━━━━━',
     isAr
-      ? 'ملاحظة: هذا الطلب مبدئي ولا يُعد الحجز مؤكداً إلا بعد تواصل فريق ونزة وتأكيد الموعد.'
-      : 'Note: Booking requests are confirmed only after Wanzah responds with availability and proposal details.',
+      ? 'ملاحظة: هذا الطلب مبدئي ولا يُعد الحجز مؤكداً إلا بعد تواصل فريق ونكة وتأكيد الموعد.'
+      : 'Note: Booking requests are confirmed only after Wankah responds with availability and proposal details.',
   ];
   return lines.join('\n');
 }

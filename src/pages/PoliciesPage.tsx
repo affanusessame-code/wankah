@@ -44,7 +44,19 @@ export function PoliciesPage() {
         <p className="text-sm text-[#5C5954] leading-relaxed">
           {isAr
             ? `نقدم خدمة التوصيل في حي المحالة وأبها وخميس مشيط وأحد رفيدة والسودة. التوصيل مجاني للطلبات التي تتجاوز ${BUSINESS_CONFIG.currency.freeDeliveryThresholdSar} ر.س. جميع المواعيد المختارة بما فيها طلبات نفس اليوم ومنتصف الليل تُؤكد عبر واتساب الأتيليه بعد مراجعة التوفر.`
-            : `Wanzah dispatches handcrafted florals from Al Mahalah across Abha, Khamis Mushait, Ahad Rafidah, and Al Soudah. Orders above ${BUSINESS_CONFIG.currency.freeDeliveryThresholdSar} SAR qualify for complimentary delivery. All requested delivery windows—including same-day and midnight surprise requests—are confirmed directly on WhatsApp after our florists verify stock and courier availability.`}
+            : `Wankah dispatches handcrafted florals from Al Mahalah across Abha, Khamis Mushait, Ahad Rafidah, and Al Soudah. Orders above ${BUSINESS_CONFIG.currency.freeDeliveryThresholdSar} SAR qualify for complimentary delivery. All requested delivery windows—including same-day and midnight surprise requests—are confirmed directly on WhatsApp after our florists verify stock and courier availability.`}
+        </p>
+      </section>
+
+      {/* Payment Options & Installments */}
+      <section id="payments" className="p-7 bg-white border border-[#263D32]/15 space-y-3">
+        <h2 className="font-editorial text-3xl font-semibold text-[#263D32]">
+          {isAr ? 'طرق الدفع المتاحة' : 'Payment Options'}
+        </h2>
+        <p className="text-sm text-[#5C5954] leading-relaxed">
+          {isAr
+            ? 'يوفر بوتيك ونكة حالياً عدة طرق دفع مباشرة وسريعة بالريال السعودي: خدمة الكونسيرج والتأكيد عبر واتساب، روابط الدفع المباشرة (الفاتورة الإلكترونية)، التحويل البنكي (آيبان)، التحويل عبر STC Pay، الدفع عند الاستلام من البوتيك في المحالة، والدفع عند التوصيل داخل أبها والمحالة. كما يجري تجهيز بوابة الدفع الإلكتروني المباشرة لبطاقات مدى وApple Pay وتابي وتمارا.'
+            : 'Wankah currently supports instant direct payments in SAR: WhatsApp Concierge confirmation, one-click Invoice / Payment Links sent after availability confirmation, Bank Transfer (IBAN), STC Pay transfer, Pay on Pickup at our Al Mahalah boutique in Abha (mada, Apple Pay, card, or cash), and Cash on Delivery for local Abha orders. Direct online card and installment gateway checkout (Apple Pay, mada, Tabby, Tamara) is being prepared.'}
         </p>
       </section>
 
@@ -55,8 +67,8 @@ export function PoliciesPage() {
         </h2>
         <p className="text-sm text-[#5C5954] leading-relaxed">
           {isAr
-            ? 'لا يتطلب موقع ونزة إنشاء حساب أو حفظ بيانات البطاقة. يتم حفظ محتويات الحقيبة والمفضلة محلياً في متصفحك فقط دون تخزين أرقام هواتف أو عناوين المستلمين بشكل دائم في المتصفح.'
-            : 'Wanzah operates as a guest boutique without mandatory registration. Your shopping bag and wishlist are saved locally in your browser for convenience, while sensitive recipient phone numbers and delivery addresses are held only for your current checkout session to generate your WhatsApp order.'}
+            ? 'لا يتطلب موقع ونكة إنشاء حساب أو حفظ بيانات البطاقة. يتم حفظ محتويات الحقيبة والمفضلة محلياً في متصفحك فقط دون تخزين أرقام هواتف أو عناوين المستلمين بشكل دائم في المتصفح.'
+            : 'Wankah operates as a guest boutique without mandatory registration. Your shopping bag and wishlist are saved locally in your browser for convenience, while sensitive recipient phone numbers and delivery addresses are held only for your current checkout session and payment requests are verified server-side without storing raw card data.'}
         </p>
       </section>
     </div>

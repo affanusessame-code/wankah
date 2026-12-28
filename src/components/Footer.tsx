@@ -4,6 +4,7 @@ import { BUSINESS_CONFIG } from '../config/business';
 import { UI_COPY } from '../data/translations';
 import { useWanzahStore } from '../store/useStore';
 import { buildWhatsAppUrl } from '../utils/whatsapp';
+import { AcceptedPaymentMarks } from './PaymentMarks';
 
 export function Footer() {
   const { language } = useWanzahStore();
@@ -12,16 +13,16 @@ export function Footer() {
 
   const whatsappUrl = buildWhatsAppUrl(
     isAr
-      ? 'مرحباً فريق ونزة، أحتاج مساعدة لاختيار باقة.'
-      : 'Hello Wanzah team, I would like assistance choosing an arrangement.',
+      ? 'مرحباً فريق ونكة، أحتاج مساعدة لاختيار باقة.'
+      : 'Hello Wankah team, I would like assistance choosing an arrangement.',
   );
 
   const hours = isAr ? BUSINESS_CONFIG.hours.ar : BUSINESS_CONFIG.hours.en;
 
   return (
-    <footer className="bg-[#263D32] text-[#FAF7F2] pb-20 md:pb-0 border-t border-[#B79A68]/30">
-      <div className="max-w-[1440px] mx-auto px-6 lg:px-10 py-16">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 pb-12 border-b border-[#FAF7F2]/15">
+    <footer className="bg-[#263D32] text-[#FAF7F2] safe-footer-pb below-fold-section border-t border-[#B79A68]/30">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-12 md:py-16">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 md:gap-12 pb-10 md:pb-12 border-b border-[#FAF7F2]/15">
           {/* Brand Column */}
           <div>
             <img
@@ -115,6 +116,11 @@ export function Footer() {
                 </Link>
               </li>
               <li>
+                <Link to="/policies#payments" className="hover:text-[#FAF7F2]">
+                  {isAr ? 'وسائل الدفع والتقسيط' : 'Payment & Installments'}
+                </Link>
+              </li>
+              <li>
                 <Link to="/policies#privacy" className="hover:text-[#FAF7F2]">
                   {copy.footer.privacyPolicy}
                 </Link>
@@ -125,14 +131,9 @@ export function Footer() {
                 </Link>
               </li>
               <li>
-                <a
-                  href={BUSINESS_CONFIG.brand.logoSourcePdf}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-[#FAF7F2]"
-                >
-                  {isAr ? 'ملف الهوية البصرية (PDF)' : 'Brand Identity Mark (PDF)'}
-                </a>
+                <Link to="/brand-assets" className="hover:text-[#FAF7F2]">
+                  {isAr ? 'ملفات الهوية البصرية المقسمة' : 'Brand Identity Assets'}
+                </Link>
               </li>
             </ul>
           </div>
@@ -183,12 +184,13 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#FAF7F2]/60">
+        <div className="pt-8 flex flex-col lg:flex-row items-center justify-between gap-4 text-xs text-[#FAF7F2]/60">
           <p>{copy.footer.copyright}</p>
+          <AcceptedPaymentMarks theme="dark" mode="direct" compact />
           <p>
             {isAr
-              ? 'جميع الطلبات تُؤكد عبر واتساب الأتيليه مباشرة'
-              : 'All orders & delivery windows are confirmed directly on WhatsApp'}
+              ? 'التحويل البنكي · STC Pay · روابط الدفع · واتساب'
+              : 'Direct Transfers, Payment Links & WhatsApp Concierge'}
           </p>
         </div>
       </div>

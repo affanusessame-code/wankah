@@ -16,7 +16,7 @@ export function CareGuidePage() {
       </h1>
       <p className="text-sm text-[#5C5954] leading-relaxed mb-10">
         {isAr
-          ? 'باتباع خطوات العناية البسيطة التالية ستبقى باقات ونزة نضرة لأطول فترة ممكنة.'
+          ? 'باتباع خطوات العناية البسيطة التالية ستبقى باقات ونكة نضرة لأطول فترة ممكنة.'
           : 'Follow our florists’ conditioning rituals to keep your stems radiant and hydrated for days.'}
       </p>
 

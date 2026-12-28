@@ -8,8 +8,8 @@ export function FloatingWhatsApp() {
 
   const url = buildWhatsAppUrl(
     isAr
-      ? 'مرحباً ونزة، أود التحدث مع منسق الزهور.'
-      : 'Hello Wanzah, I would like to speak with a florist.',
+      ? 'مرحباً ونكة، أود التحدث مع منسق الزهور.'
+      : 'Hello Wankah, I would like to speak with a florist.',
   );
 
   return (

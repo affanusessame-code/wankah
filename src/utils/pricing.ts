@@ -1,11 +1,11 @@
-import { BUSINESS_CONFIG } from '../config/business';
+import { BUSINESS_CONFIG } from '../config/business.ts';
 import {
   ADDON_CATALOG,
   FLOWER_TYPE_LIST,
   PRESENTATION_OPTIONS,
   SIZE_OPTIONS,
   WRAPPING_OPTIONS,
-} from '../data/catalog';
+} from '../data/catalog.ts';
 import type {
   CartItem,
   DeliveryMethod,

@@ -217,4 +217,63 @@ export interface CheckoutFormState {
   deliveryTimeSlot: string;
   deliveryInstructions: string;
   discountCode: string;
+  paymentReference?: string;
 }
+
+export type DirectPaymentMethodId =
+  | 'whatsapp-concierge'
+  | 'payment-link'
+  | 'bank-transfer'
+  | 'stc-pay-direct'
+  | 'pay-on-pickup'
+  | 'cash-on-delivery';
+
+export type OnlinePaymentMethodId =
+  | 'tap-all'
+  | 'apple-pay'
+  | 'mada'
+  | 'card'
+  | 'tabby'
+  | 'tamara'
+  | 'stc-pay';
+
+export type CheckoutPaymentMethod = OnlinePaymentMethodId | DirectPaymentMethodId;
+
+export interface InstallmentScheduleItem {
+  index: number;
+  labelEn: string;
+  labelAr: string;
+  amountSar: number;
+}
+
+export interface InstallmentPlan {
+  parts: 3 | 4;
+  perInstallmentSar: number;
+  schedule: InstallmentScheduleItem[];
+}
+
+export interface GatewayRuntimeStatus {
+  id: OnlinePaymentMethodId;
+  provider: 'tap';
+  tapSourceId: string;
+  mode: 'live' | 'sandbox';
+  enabled: boolean;
+}
+
+export interface PaymentReceipt {
+  sessionId: string;
+  sessionToken: string;
+  orderRef: string;
+  transactionId: string;
+  paymentMethod: CheckoutPaymentMethod;
+  provider: 'tap' | 'whatsapp';
+  mode: 'live' | 'sandbox';
+  status: 'paid_live' | 'paid_sandbox' | 'pending_whatsapp';
+  amountSar: number;
+  currency: 'SAR';
+  paidAtIso: string;
+  installments?: InstallmentPlan;
+  cardBrandLabel?: string;
+}
+
+

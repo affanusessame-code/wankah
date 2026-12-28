@@ -69,18 +69,24 @@ export function QuickViewModal() {
         onClick={() => setQuickViewProductId(null)}
       />
 
-      <div className="relative z-10 w-full max-w-3xl bg-[#FAF7F2] border border-[#263D32]/20 shadow-2xl grid md:grid-cols-2 overflow-hidden">
+      <div className="relative z-10 w-full max-w-3xl max-h-[92svh] overflow-y-auto bg-[#FAF7F2] border border-[#263D32]/20 shadow-2xl grid md:grid-cols-2">
         <button
           type="button"
           onClick={() => setQuickViewProductId(null)}
           aria-label={isAr ? 'إغلاق المعاينة' : 'Close quick view'}
-          className="absolute top-3 end-3 z-20 w-9 h-9 bg-[#FAF7F2]/90 flex items-center justify-center text-[#252525] cursor-pointer"
+          className="absolute top-3 end-3 z-20 w-10 h-10 bg-[#FAF7F2]/95 flex items-center justify-center text-[#252525] cursor-pointer"
         >
           <X className="w-5 h-5" />
         </button>
 
-        <div className="aspect-[4/3] md:aspect-auto md:h-full bg-[#EFE9DF]">
-          <SmartImage src={product.images[0]} alt={name} />
+        <div className="aspect-[4/5] max-h-[55svh] md:max-h-none md:aspect-auto md:h-full bg-[#1B1F1D] overflow-hidden">
+          <SmartImage
+            src={product.images[0]}
+            alt={name}
+            loading="eager"
+            sizes="(max-width: 767px) 100vw, 400px"
+            className="w-full h-full object-cover object-center"
+          />
         </div>
 
         <div className="p-6 sm:p-8 flex flex-col justify-between">

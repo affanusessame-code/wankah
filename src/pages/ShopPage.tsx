@@ -106,14 +106,14 @@ export function ShopPage() {
   );
 
   return (
-    <div className="max-w-[1440px] mx-auto px-6 lg:px-10 py-12">
+    <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-8 sm:py-12">
       {/* Header */}
-      <div className="pb-8 border-b border-[#263D32]/12 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+      <div className="pb-6 sm:pb-8 border-b border-[#263D32]/12 flex flex-col lg:flex-row lg:items-end justify-between gap-4 sm:gap-6">
         <div>
           <p className="text-xs tracking-[0.18em] uppercase text-[#5C5954] mb-2">
-            {isAr ? 'مجموعة ونزة الكاملة' : 'Wanzah Botanical Catalog'}
+            {isAr ? 'مجموعة ونكة الكاملة' : 'Wankah Botanical Catalog'}
           </p>
-          <h1 className="font-editorial text-4xl sm:text-5xl font-semibold text-[#252525]">
+          <h1 className="font-editorial text-3xl sm:text-5xl font-semibold text-[#252525]">
             {luxuryOnly
               ? copy.nav.luxury
               : giftCollection
@@ -124,8 +124,8 @@ export function ShopPage() {
           </h1>
         </div>
 
-        <div className="flex flex-wrap items-center gap-3">
-          <div className="relative">
+        <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 sm:gap-3 w-full lg:w-auto">
+          <div className="relative flex-1 sm:flex-initial">
             <Search className="w-4 h-4 text-[#5C5954] absolute top-1/2 -translate-y-1/2 start-3" />
             <input
               type="text"
@@ -133,7 +133,7 @@ export function ShopPage() {
               onChange={(e) => updateParam('q', e.target.value)}
               aria-label={copy.nav.search}
               placeholder={isAr ? 'بحث في التشكيلة...' : 'Filter by keyword or SKU...'}
-              className="ps-9 pe-4 py-2 bg-white border border-[#263D32]/20 text-xs w-56 focus:outline-none focus:border-[#263D32]"
+              className="ps-9 pe-4 py-2 min-h-[42px] bg-white border border-[#263D32]/20 text-xs w-full sm:w-56 focus:outline-none focus:border-[#263D32]"
             />
           </div>
 
@@ -141,7 +141,7 @@ export function ShopPage() {
             aria-label={isAr ? 'ترتيب حسب' : 'Sort arrangements'}
             value={sortBy}
             onChange={(e) => updateParam('sort', e.target.value)}
-            className="px-3 py-2 bg-white border border-[#263D32]/20 text-xs focus:outline-none focus:border-[#263D32]"
+            className="px-3 py-2 min-h-[42px] bg-white border border-[#263D32]/20 text-xs w-full sm:w-auto focus:outline-none focus:border-[#263D32]"
           >
             <option value="recommended">
               {isAr ? 'الموصى بها (اختيارات الأتيليه)' : 'Recommended (Curated)'}
@@ -182,12 +182,12 @@ export function ShopPage() {
           )}
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 sm:gap-3">
           <select
             aria-label={isAr ? 'المناسبة' : 'Occasion'}
             value={occasion}
             onChange={(e) => updateParam('occasion', e.target.value)}
-            className="px-3 py-2 bg-white border border-[#263D32]/20 text-xs"
+            className="px-3 py-2 min-h-[42px] bg-white border border-[#263D32]/20 text-xs"
           >
             <option value="">{isAr ? 'كل المناسبات' : 'All Occasions'}</option>
             {OCCASION_LIST.map((o) => (
@@ -201,7 +201,7 @@ export function ShopPage() {
             aria-label={isAr ? 'نوع الزهرة' : 'Flower Type'}
             value={flowerType}
             onChange={(e) => updateParam('flower', e.target.value)}
-            className="px-3 py-2 bg-white border border-[#263D32]/20 text-xs"
+            className="px-3 py-2 min-h-[42px] bg-white border border-[#263D32]/20 text-xs"
           >
             <option value="">{isAr ? 'كل أنواع الزهور' : 'All Flower Types'}</option>
             {FLOWER_TYPE_LIST.map((f) => (
@@ -215,7 +215,7 @@ export function ShopPage() {
             aria-label={isAr ? 'نوع التنسيق' : 'Arrangement'}
             value={arrangement}
             onChange={(e) => updateParam('arrangement', e.target.value)}
-            className="px-3 py-2 bg-white border border-[#263D32]/20 text-xs"
+            className="px-3 py-2 min-h-[42px] bg-white border border-[#263D32]/20 text-xs"
           >
             <option value="">{isAr ? 'كل التنسيقات' : 'All Arrangements'}</option>
             {ARRANGEMENT_LIST.map((a) => (
@@ -229,7 +229,7 @@ export function ShopPage() {
             aria-label={isAr ? 'اللون' : 'Color'}
             value={color}
             onChange={(e) => updateParam('color', e.target.value)}
-            className="px-3 py-2 bg-white border border-[#263D32]/20 text-xs"
+            className="px-3 py-2 min-h-[42px] bg-white border border-[#263D32]/20 text-xs"
           >
             <option value="">{isAr ? 'كل الألوان' : 'All Colors'}</option>
             {COLOR_LIST.map((c) => (
@@ -243,7 +243,7 @@ export function ShopPage() {
             aria-label={isAr ? 'الميزانية' : 'Budget'}
             value={budget}
             onChange={(e) => updateParam('budget', e.target.value)}
-            className="px-3 py-2 bg-white border border-[#263D32]/20 text-xs"
+            className="px-3 py-2 min-h-[42px] bg-white border border-[#263D32]/20 text-xs"
           >
             <option value="">{isAr ? 'كل الميزانيات' : 'All Budgets'}</option>
             {BUDGET_BANDS.map((b) => (
@@ -257,7 +257,7 @@ export function ShopPage() {
             aria-label={isAr ? 'التوفر' : 'Availability'}
             value={availability}
             onChange={(e) => updateParam('availability', e.target.value)}
-            className="px-3 py-2 bg-white border border-[#263D32]/20 text-xs"
+            className="px-3 py-2 min-h-[42px] bg-white border border-[#263D32]/20 text-xs"
           >
             <option value="">{isAr ? 'جميع حالات التوفر' : 'Any Availability'}</option>
             <option value="in_stock">{copy.common.inStock}</option>
@@ -268,7 +268,7 @@ export function ShopPage() {
       </div>
 
       {/* Product Grid */}
-      <div className="py-10">
+      <div className="py-8 sm:py-10">
         {filteredProducts.length === 0 ? (
           <div className="py-20 text-center border border-[#263D32]/12 bg-[#F2ECE2]/40">
             <p className="font-editorial text-2xl text-[#252525] mb-3">
@@ -277,13 +277,13 @@ export function ShopPage() {
             <button
               type="button"
               onClick={clearAll}
-              className="px-6 py-2.5 bg-[#263D32] text-[#FAF7F2] text-xs font-medium cursor-pointer"
+              className="px-6 py-2.5 min-h-[44px] bg-[#263D32] text-[#FAF7F2] text-xs font-medium cursor-pointer"
             >
               {copy.common.clearFilters}
             </button>
           </div>
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-7">
             {filteredProducts.map((product) => (
               <ProductCard key={product.id} product={product} />
             ))}
