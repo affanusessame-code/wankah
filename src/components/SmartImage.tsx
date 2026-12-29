@@ -11,7 +11,7 @@ interface SmartImageProps {
 }
 
 function buildWankahSrcSet(src: string): string | undefined {
-  if (!src.startsWith('/src/assets/images/wankah/') || !src.endsWith('.webp')) {
+  if (!src.startsWith('/assets/images/wankah/') || !src.endsWith('.webp')) {
     return undefined;
   }
   const sm = src.replace(/\.webp$/, '-sm.webp');

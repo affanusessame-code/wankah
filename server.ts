@@ -534,7 +534,7 @@ async function startServer() {
   });
 
   // Cache static studio photography & vector brand marks aggressively in browser
-  app.use('/src/assets/images/wankah', (_req, res, next) => {
+  app.use('/assets/images/wankah', (_req, res, next) => {
     res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
     next();
   });
